@@ -5,7 +5,7 @@ import {dirname, join, resolve} from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 
-import {evaluate} from '@proof-carrying-workflows/kernel';
+import {evaluate} from '@lindemannrock/pcw-kernel';
 
 const PACKAGE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE = 'snapshot:candidate-base';

@@ -1,5 +1,5 @@
 {
-  "name": "@proof-carrying-workflows/audit",
+  "name": "@lindemannrock/pcw-audit",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -12,7 +12,7 @@
     "templates"
   ],
   "devDependencies": {
-    "@proof-carrying-workflows/kernel": "0.1.0"
+    "@lindemannrock/pcw-kernel": "0.1.0"
   },
   "engines": {
     "node": ">=22"

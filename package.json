@@ -9,7 +9,7 @@
     "specifications/release"
   ],
   "devDependencies": {
-    "@proof-carrying-workflows/kernel": "file:../proof-carrying-workflows/packages/core/kernel"
+    "@lindemannrock/pcw-kernel": "file:../proof-carrying-workflows/packages/core/kernel"
   },
   "scripts": {
     "test": "node --test tests/repository/*.test.mjs && npm run test --workspaces --if-present"

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import {evaluate} from '@proof-carrying-workflows/kernel';
+import {evaluate} from '@lindemannrock/pcw-kernel';
 
 const BASELINE = 'snapshot:base123';
 const RESULT = 'snapshot:result456';

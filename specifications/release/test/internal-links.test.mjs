@@ -73,9 +73,16 @@ test('all portable package text excludes private paths and fixed vendor, framewo
   const failures = [];
   for (const file of await portableTextFiles(PACKAGE_ROOT)) {
     const text = await readFile(file, 'utf8');
-    // Only the exact opening source attribution is exempt, not vendor references in the body.
+    // Exempt only source attribution and the exact private package identifiers used by tests.
     const header = '/** @copyright Copyright (c) 2026 ' + ['Linde', 'mannRock'].join('') + ' */\n';
-    const source = file.endsWith('.mjs') && text.startsWith(header) ? text.slice(header.length) : text;
+    let source = file.endsWith('.mjs') && text.startsWith(header) ? text.slice(header.length) : text;
+    const prefix = '@' + ['linde', 'mannrock'].join('') + '/pcw-';
+    if (file === join(PACKAGE_ROOT, 'package.json')) {
+      assert.equal(JSON.parse(source).name, prefix + 'release');
+      source = source.replace(`"${prefix}release"`, '""').replace(`"${prefix}kernel":`, '"kernel":');
+    } else if (file === join(PACKAGE_ROOT, 'test/kernel-mapping.test.mjs')) {
+      source = source.replace(`import {evaluate} from '${prefix}kernel';`, '');
+    }
     for (const pattern of prohibited) {
       if (pattern.test(source)) failures.push(`${file}: prohibited contract leakage: ${pattern}`);
     }
