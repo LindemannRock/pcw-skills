@@ -1,0 +1,541 @@
+{
+  "format": "proof-carrying-workflows.release-contract",
+  "version": "1",
+  "modes": [
+    "report-only-readiness-audit",
+    "package-release-preparation",
+    "prerelease-candidate-preparation",
+    "first-public-distribution-preparation",
+    "metadata-only-update",
+    "post-publication-verification"
+  ],
+  "roles": [
+    "coordinator",
+    "authority-issuer",
+    "discovery-session",
+    "positioning-writer",
+    "release-preparation-writer",
+    "release-generated-automation",
+    "authorized-release-adjustment-writer",
+    "main-release-validator",
+    "commit-integration-authority",
+    "publication-authority-issuer",
+    "authorized-publisher",
+    "post-publication-validator"
+  ],
+  "operations": [
+    {"id": "coordinate", "prompt": "prompts/coordinate-release.md", "role": "coordinator", "writesCandidate": false, "requiresSeparateAuthority": false},
+    {"id": "audit", "prompt": "prompts/start-report-only-audit.md", "role": "discovery-session", "writesCandidate": false, "requiresSeparateAuthority": false},
+    {"id": "prepare-positioning", "prompt": "prompts/prepare-positioning.md", "role": "positioning-writer", "writesCandidate": false, "requiresSeparateAuthority": false},
+    {"id": "prepare-package", "prompt": "prompts/start-package-release.md", "role": "authority-issuer", "writesCandidate": false, "requiresSeparateAuthority": false},
+    {"id": "prepare-prerelease", "prompt": "prompts/start-prerelease.md", "role": "authority-issuer", "writesCandidate": false, "requiresSeparateAuthority": false},
+    {"id": "prepare-first-public", "prompt": "prompts/start-first-public.md", "role": "authority-issuer", "writesCandidate": false, "requiresSeparateAuthority": false},
+    {"id": "prepare-metadata-only", "prompt": "prompts/start-metadata-only.md", "role": "authority-issuer", "writesCandidate": false, "requiresSeparateAuthority": false},
+    {"id": "prepare-change-triggered", "prompt": "prompts/start-change-triggered.md", "role": "authority-issuer", "writesCandidate": false, "requiresSeparateAuthority": false},
+    {"id": "write", "prompt": "prompts/run-authorized-release-writer.md", "role": "release-preparation-writer", "writesCandidate": true, "requiresSeparateAuthority": false},
+    {"id": "revalidate", "prompt": "prompts/revalidate-release.md", "role": "main-release-validator", "writesCandidate": false, "requiresSeparateAuthority": false},
+    {"id": "verify-and-bind-post-commit", "prompt": "prompts/verify-and-bind-post-commit.md", "role": "main-release-validator", "writesCandidate": false, "requiresSeparateAuthority": false},
+    {"id": "authorize-publication", "prompt": "prompts/authorize-publication.md", "role": "publication-authority-issuer", "writesCandidate": false, "requiresSeparateAuthority": true},
+    {"id": "publish", "prompt": "prompts/run-authorized-publication.md", "role": "authorized-publisher", "writesCandidate": false, "requiresSeparateAuthority": true},
+    {"id": "verify-post-publication", "prompt": "prompts/start-post-publication.md", "role": "post-publication-validator", "writesCandidate": false, "requiresSeparateAuthority": true}
+  ],
+  "coordination": {
+    "singleVisibleLead": true,
+    "leadRole": "coordinator",
+    "reusesEstablishedPcwCoordinationModel": true,
+    "routingAndStateAuthorityOnly": true,
+    "owns": ["routing", "authority-envelopes", "assignment-state", "writable-lease-state", "returned-handoffs", "recovery", "exactly-one-next-action"],
+    "cannot": ["write-release-candidate", "validate-readiness", "accept-own-work", "accept-validation-result-independently", "authorize-publication", "publish", "make-release-decision", "manufacture-proof"],
+    "exactlyOneNextAction": true,
+    "operationStates": ["PLANNED", "DISPATCHED", "RUNNING", "RETURNED", "ACCEPTED", "REJECTED", "INTERRUPTED", "STALE"],
+    "durableRecoverySources": ["release-lifecycle-record", "suite-store-claims-when-adopted", "fresh-target-observation", "returned-handoffs"],
+    "duplicateDispatchForbiddenWhile": ["DISPATCHED", "RUNNING"],
+    "authorityEnvelopeRequired": true,
+    "writableLease": {
+      "maximumPerTargetWorktree": 1,
+      "requiresExactAuthorizedPathsAndActions": true,
+      "writerAndValidatorIndependent": true,
+      "releaseBoundary": "authorized-commit-or-no-change-checkpoint-or-authorized-withdrawal-or-isolated-integration-transition"
+    },
+    "postCommitRouting": {
+      "continuationEventRoutesAutomatically": true,
+      "operation": "verify-and-bind-post-commit",
+      "assignedRole": "main-release-validator",
+      "ownerManagedSessionOrPromptRequired": false,
+      "coordinatorMaySelfValidateOrAccept": false,
+      "validatorMayRecordVerifiedLifecycleResult": true
+    }
+  },
+  "classificationModel": {
+    "independentDimensions": ["release-package-or-artifact-intent", "declared-distribution-channels", "channel-applicability", "channel-publication-lifecycle-when-applicable", "selected-publication-targets", "governing-operation-scope", "readiness-per-selected-target", "unselected-applicable-channel-obligations", "final-operation-and-channel-states"],
+    "applicabilityValues": ["applicable", "not-applicable", "unknown-or-contradictory"],
+    "notApplicableRequiresExactSourceBackedReason": true,
+    "publicationStatusEvaluatedOnlyAfterApplicable": true,
+    "absenceOfPublicationEvidenceProvesApplicability": false,
+    "packagePublicationHistoryProvesChannelPublication": false,
+    "applicablePrePublicKeepsFirstPublicPreparation": true,
+    "notApplicableUsesNormalPackageScope": true,
+    "unknownOrContradictoryBlocksClassification": true
+  },
+  "distributionChannelModel": {
+    "minimumDeclaredExternalChannels": 0,
+    "maximumDeclaredExternalChannels": "unbounded",
+    "channelsAreAdopterDeclared": true,
+    "supportedTopologies": ["one-artifact-one-channel", "one-artifact-many-channels", "target-specific-artifacts-or-metadata", "simultaneous-selected-targets", "staged-adopter-declared-order", "dependent-targets", "independent-targets"],
+    "channelRequiredFields": ["channel-id", "applicability", "applicability-evidence-or-exact-reason", "lifecycle-status-when-applicable", "artifact-and-metadata-requirements", "dependencies", "current-obligations"],
+    "applicabilityBeforeLifecycle": true,
+    "publicationThroughOneChannelProvesAnother": false,
+    "distinctEvidenceUnlessAdopterDeclaresAndProvesRelationship": ["repository-reference", "artifact", "registry-version", "repository-release", "marketplace-listing", "hosted-deployment"],
+    "operationRequiredFields": ["operation-id", "selected-target-ids", "unselected-applicable-channel-ids", "owner-selection-and-deferral-authority", "governing-operation-scope", "target-dependencies-and-order", "target-specific-artifacts-and-metadata", "target-readiness-requirements", "durable-remaining-obligations", "exactly-one-next-action"],
+    "ownerMustSelectExactTargetSet": true,
+    "genericReleaseRequestSelectsTargets": false,
+    "coordinatorMaySelectOrDeferTargets": false,
+    "providerOrAutomationMaySelectOrDeferTargets": false,
+    "unselectedApplicablePreservesApplicabilityLifecycleAndObligations": true,
+    "unselectedApplicableBlocksOnlyWhenDeclaredDependency": true,
+    "laterOperationRequiresFreshOwnerSelection": true,
+    "requiredStateDistinctions": ["not-applicable", "applicable-unselected", "selected-blocked", "selected-ready", "selected-published", "previously-published", "update-pending"]
+  },
+  "targetScopedReadiness": {
+    "componentResults": ["candidate-or-artifact-validation", "preparation-per-applicable-target", "publication-readiness-per-selected-target", "operation-readiness-for-selected-target-set", "lifecycle-per-unselected-applicable-channel", "publication-result-per-executed-target"],
+    "successfulStatementNamesExactTargetSet": true,
+    "unqualifiedSuccessRejectedWhenMultipleApplicableOrAmbiguous": true,
+    "selectedSubsetMayBeReadyWithPendingUnselectedIndependentChannel": true,
+    "selectedSubsetBlockedByDeclaredUnselectedPrerequisite": true,
+    "readinessGrantsPublicationAuthority": false
+  },
+  "multiChannelAuthority": {
+    "roles": ["coordinator", "owner", "positioning-or-channel-policy-writer-when-applicable", "candidate-package-or-artifact-writer", "independent-validator", "integration-authority", "publication-authority-per-target", "provider-or-release-automation"],
+    "ownerTargetSelectionAndDeferralAuthorityRequired": true,
+    "publicationAuthoritySeparatePerExactTarget": true,
+    "authorityEnvelopesImmutable": true,
+    "independentReadinessValidationRequired": true,
+    "writerOrAutomationSelfAcceptanceAllowed": false,
+    "retroactiveApprovalAllowed": false,
+    "providerConfigurationIsEvidenceNotAuthority": true
+  },
+  "positioningAuthority": {
+    "operation": "prepare-positioning",
+    "writerRole": "positioning-writer",
+    "ownerDecisionRequiredFor": ["product-promise", "intended-buyers", "comparison-products", "commercial-status", "pricing", "renewal-terms", "editions", "feature-allocation", "market-position", "product-voice"],
+    "evidenceAndOptionsMayBeResearched": true,
+    "providerOrBackgroundEvidenceGrantsDecisionAuthority": false,
+    "examplesOrComparisonTargetsRequestedBeforeRelevantFinalDecisions": true,
+    "oneExactDecisionAtATime": true,
+    "onlyExplicitOwnerDecisionsAccepted": true,
+    "acceptedDecisionsPreservedUntilIdentifiedInvalidation": true,
+    "provisionalMissingStaleOrContradictoryDecisionsBlock": true,
+    "writerMayEditLifecycleReadinessRecord": false,
+    "writerMayValidateOrCloseReadiness": false,
+    "writerIndependentFromReadinessValidator": true
+  },
+  "blockedStateLifecycle": {
+    "ordering": ["read-package-git-lifecycle-and-distribution-evidence", "determine-target-and-all-classification-dimensions", "create-or-normalize-canonical-readiness-record", "persist-baseline-candidate-ownership-and-classification", "evaluate-positioning-when-applicable", "run-later-authorized-release-work-only-after-positioning-unblocks"],
+    "positioningBlockPersists": ["all-applicable-component-statuses", "exact-blocker", "exact-positioning-handoff", "exactly-one-next-action"],
+    "positioningBlockStopsBefore": ["tracked-package-work", "tooling-work", "distribution-listing-work", "validation", "artifact-work", "publication-work"],
+    "coordinatorResumesFromCanonicalState": true,
+    "coordinatorRereadsRepositoryAndPositioningState": true,
+    "coordinatorOwnsReadinessRecordReconciliation": true,
+    "ownerRoutesHistoricalSessions": false,
+    "duplicateDispatchForbiddenWhile": ["DISPATCHED", "RUNNING"]
+  },
+  "records": [
+    {"id": "lifecycle-readiness", "template": "templates/lifecycle-readiness-record.md", "requiredHeadings": ["Release coordination", "Frozen run", "Distribution channels and staged operation", "Trigger and correction chain", "Candidate identities", "Final envelope components", "Compatibility evidence", "Durable record reconciliation", "Release execution plan", "Candidate-to-commit binding", "Release-chain reconciliation", "Target-scoped readiness", "Immutable publication state at readiness checkpoint"]},
+    {"id": "release-execution-plan", "template": "templates/release-execution-plan.md", "requiredHeadings": ["Plan identity and scope", "Distribution channels and selected targets", "Assignments and authority", "Ordered transitions", "Repository and reference relationships", "Artifact and publication evidence", "Checks, invalidation, and recovery"]},
+    {"id": "distribution-positioning", "template": "templates/distribution-positioning-record.md", "requiredHeadings": ["Authority and separation", "Evidence and open questions", "Owner decisions", "Positioning result", "Coordinator handoff"]},
+    {"id": "writer-authority-and-return", "template": "templates/authorized-release-writer-handoff.md", "requiredHeadings": ["Frozen by authority issuer before delegation", "Writer reconfirmation", "Writer return"]},
+    {"id": "candidate-envelope", "template": "templates/release-candidate-envelope.md", "requiredHeadings": ["Canonical preimage", "Derived identity"]},
+    {"id": "independent-revalidation", "template": "templates/revalidation-readiness-report.md", "requiredHeadings": ["Validator and scope", "Transition validation", "Candidate and artifact validation", "Truth and gate validation", "Durable record and commit binding", "Holds and boundaries", "Decision"]},
+    {"id": "publication-authorization-and-result", "template": "templates/publication-authorization-result-record.md", "requiredHeadings": ["Immutable authorization", "Result"]},
+    {"id": "post-publication-verification", "template": "templates/post-publication-verification-incident-record.md", "requiredHeadings": ["Published target", "Verification", "Incident or reproduction"]}
+  ],
+  "candidateIdentity": {
+    "sourceIdentityRequiredFields": [
+      "source-result-snapshot",
+      "candidate-source-manifest-digest",
+      "release-type-version-intent-channel-scope",
+      "release-profile-digest",
+      "dependency-resolution-lock-digest",
+      "toolchain-build-profile-digest",
+      "package-content-policy-digest",
+      "support-compatibility-requirement-profile-digest",
+      "required-input-claim-set-digest"
+    ],
+    "finalIdentityRequiredFields": [
+      "candidate-source-identity",
+      "artifact-inventory-digest",
+      "package-content-result-digest",
+      "support-compatibility-result-matrix-digest",
+      "lifecycle-scenario-result-matrix-digest",
+      "evidence-set-digest",
+      "post-build-source-recapture-identity"
+    ],
+    "mutableNamesSufficient": false
+  },
+  "releaseVersionResolution": {
+    "strategySelectionAuthority": "explicit-adopter-profile-only",
+    "discoveryAuthority": "observation-only-hold-until-selected",
+    "providerNeutralContract": true,
+    "requiredBindings": [
+      "strategy-and-adapter-identity-version",
+      "current-version-and-release-boundary",
+      "candidate-head-tree-working-state",
+      "complete-committed-candidate-range-and-digest",
+      "mechanism-configuration-and-manifest-digests",
+      "component-or-package-selection",
+      "configured-versioning-and-breaking-inputs",
+      "explicit-version-override",
+      "version-and-compatibility-policy",
+      "mechanism-result-evidence"
+    ],
+    "resultAuthorities": ["projected", "authoritative"],
+    "projectionMayClaimAuthoritative": false,
+    "officialBehaviorOrExplicitNarrowerBoundaryRequired": true,
+    "relevantUncommittedWithoutIntent": "HOLD",
+    "apiConsistency": {
+      "meaning": "exact-first-released-version",
+      "comparesBoundaryWithCandidate": true,
+      "evaluates": ["new-api", "candidate-changed-annotation"],
+      "unchangedHistoricalRewriteCandidate": false,
+      "resultClasses": ["missing", "malformed", "matching", "mismatching"],
+      "conflictResult": "HOLD",
+      "automaticRewriteAllowed": false
+    },
+    "invalidators": [
+      "candidate-head-tree-working-state",
+      "commit-set-order-message-or-classification",
+      "release-boundary-or-current-version",
+      "mechanism-configuration-or-manifest",
+      "component-or-package-mapping",
+      "explicit-version-override",
+      "version-or-compatibility-policy",
+      "applicable-annotation-or-selector",
+      "authoritative-generated-result"
+    ]
+  },
+  "candidateCommitBinding": {
+    "preCommitRequiredFields": [
+      "starting-head",
+      "exact-authorized-path-set",
+      "candidate-tree-identity",
+      "canonical-bounded-binary-delta-digest",
+      "staged-unstaged-untracked-state",
+      "owned-and-unrelated-paths",
+      "target-version-release-type",
+      "gate-and-reused-evidence",
+      "applicable-workflow-statuses",
+      "exactly-one-next-action"
+    ],
+    "postCommitDiscoveryFields": ["final-commit", "parent", "subject", "tree-identity", "changed-paths"],
+    "postCommitEquivalence": ["expected-parent", "exact-path-set", "tree", "mode", "bytes", "canonical-delta-digest"],
+    "mismatchRequiresProportionalRevalidation": true,
+    "coordinatorRoutesAuthorizedBindingAutomatically": true,
+    "bindingAuthorityRole": "main-release-validator",
+    "coordinatorMayManufactureOrAcceptBindingProof": false,
+    "ownerManagedSessionOrPromptRequired": false,
+    "ownerSuppliesCommitIdentifier": false,
+    "noChangeBindsCurrentHeadWithoutCommit": true,
+    "noChangeInventsTriggeredWorkflowOrEvidenceRerun": false,
+    "adapterOwnsConcreteRepositoryAlgorithm": true
+  },
+  "releaseIdentityModel": {
+    "distinctIdentities": [
+      "previous-publication-boundary",
+      "complete-intended-release-range",
+      "accepted-release-preparation-candidate",
+      "owner-commit-carrying-candidate",
+      "release-generated-metadata-transitions",
+      "separately-authorized-release-adjustments",
+      "integration-result",
+      "immutable-release-reference-when-applicable",
+      "built-artifact-when-applicable",
+      "registry-or-publication-identity-when-applicable",
+      "final-reconciled-lifecycle-state"
+    ],
+    "candidateCommitMustRemainCurrentHead": false,
+    "completeReleaseRangeEqualsPreparationBatch": false,
+    "optionalIdentitiesRequiredOnlyByPlan": true
+  },
+  "releaseExecutionPlan": {
+    "durableAndImmutableBeforeExecution": true,
+    "adopterOrRunMayDeclare": true,
+    "requiredFields": [
+      "plan-id-version-digest",
+      "release-mechanism-or-adapter-identity",
+      "integration-strategy-and-identity-transformation",
+      "publication-mechanism",
+      "declared-channels-and-applicability",
+      "selected-target-set-and-owner-authority",
+      "unselected-applicable-obligations",
+      "target-dependencies-and-order",
+      "target-specific-actors-adapters-artifacts-and-metadata",
+      "target-scoped-completion-conditions",
+      "actor-and-automation-assignments",
+      "ordered-expected-transition-types",
+      "generated-release-owned-path-selectors",
+      "allowed-metadata-transformations",
+      "manual-adjustment-boundaries",
+      "required-owner-approvals",
+      "expected-branch-or-reference-relationships",
+      "immutable-reference-policy",
+      "artifact-identity-requirements",
+      "registry-or-publication-evidence",
+      "required-checks-per-transition",
+      "failure-cancellation-restart-recovery-policy",
+      "exactly-one-next-action"
+    ],
+    "fixedProvider": false,
+    "fixedEcosystem": false,
+    "fixedForge": false,
+    "fixedRegistry": false,
+    "fixedBranchingStrategy": false,
+    "mechanismGrantsAuthority": false,
+    "undeclaredTransitionStopsClosed": true,
+    "configuredTransformationMayReusePersistedAuthority": true,
+    "retroactiveApprovalAllowed": false
+  },
+  "releaseChainReconciliation": {
+    "transitionRequiredFields": [
+      "sequence",
+      "transition-type",
+      "actor-or-adapter-assignment",
+      "authority-envelope",
+      "before-identity",
+      "after-identity",
+      "exact-changed-paths-and-modes",
+      "transformation-purpose",
+      "checks-and-evidence",
+      "downstream-invalidation"
+    ],
+    "advancedRecoverySteps": [
+      "reload-canonical-coordination-and-readiness-records",
+      "observe-current-repository-refs-artifacts-and-publication",
+      "locate-accepted-candidate-identity",
+      "prove-candidate-parent-tree-path-mode-byte-and-digest",
+      "reconstruct-every-later-transition-in-order",
+      "match-each-transition-to-plan-authority-and-approvals",
+      "verify-final-integration-reference-artifact-and-publication-identities",
+      "reuse-or-revalidate-evidence-proportionally",
+      "reconcile-every-applicable-durable-lifecycle-record",
+      "retain-exactly-one-next-action-or-none"
+    ],
+    "integrationIdentityTransformations": [
+      "direct-fast-forward",
+      "merge-commit",
+      "squash-integration",
+      "rebase-or-cherry-pick",
+      "generated-release-commit",
+      "external-immutable-artifact-without-vcs-tag"
+    ],
+    "selectedTransformationMustBeDeclared": true,
+    "currentHeadAssumedCandidate": false,
+    "repositoryOrProviderEvidenceMayDiscoverHistory": true,
+    "ownerSuppliesHistoricalSessionOrCommit": false,
+    "chatHistoryIsAuthority": false,
+    "unexpectedProductOrDependencyChangeBlocks": true,
+    "reuseRequiresUnchangedRuntimePackageAndDependencyBytes": true,
+    "releaseOnlyAdvancementForcesCompleteGateRerun": false,
+    "artifactOrPublicationOptionalWhenPlanOmits": true,
+    "tagOrVcsReferenceRequired": false,
+    "successfulRecoveryReconcilesDurableRecordsAutomatically": true,
+    "staleAwaitingStateAfterProvenPublicationAllowed": false,
+    "duplicateDispatchForbiddenWhile": ["DISPATCHED", "RUNNING", "ACCEPTED"],
+    "independentValidatorRequired": true
+  },
+  "stagedChannelReconciliation": {
+    "reconstructsOnlyAuthorizedSelectedTargetTransitions": true,
+    "undeclaredTargetPublicationRejected": true,
+    "reconcilesExecutedTargetsIndependently": true,
+    "oneTargetEvidenceSatisfiesAnother": false,
+    "preservesUnselectedChannelStateAndObligations": true,
+    "supportsLaterSelectionOfDeferredChannels": true,
+    "recoveryRequiredFields": ["current-selected-operation", "per-channel-applicability-and-lifecycle", "target-selection-authority", "completed-target-transitions", "unselected-applicable-obligations", "reused-or-invalidated-evidence", "exactly-one-next-action"],
+    "recoveryMayInferPreviouslyUnselectedTarget": false,
+    "duplicateDispatchForbidden": true
+  },
+  "artifactDerivation": {
+    "bindsToCandidateSourceIdentity": true,
+    "derivedArtifactsIncludedInSourceIdentity": false,
+    "requiresCompleteInventoryAndByteDigests": true,
+    "requiresPostBuildSourceRecapture": true,
+    "candidateMutationMakesArtifactsStale": true,
+    "repositoryTransitionAcceptanceProvesDerivation": false
+  },
+  "extensionModel": {
+    "releaseTypesAdopterDefined": true,
+    "channelsAdopterDefined": true,
+    "destinationsAdopterDefined": true,
+    "fixedProvider": false,
+    "fixedCatalog": false,
+    "extensionsMustPreserveInvariants": true
+  },
+  "transitionModel": {
+    "changeTriggeredTransitions": ["owning:S0->S1", "release-correction:S1->S2"],
+    "emptyCorrectionTransition": "S1->S1",
+    "independentValidatorTypes": ["qualified-human", "qualified-automated-system"],
+    "kernelAcceptanceMeaning": "eligible-for-independent-release-revalidation"
+  },
+  "evidenceExecution": {
+    "planRequirements": [
+      "externally-supplied",
+      "finite",
+      "immutable",
+      "hash-pinned-where-supported",
+      "exact-executable-identity",
+      "exact-argv",
+      "exact-environment",
+      "bounded-working-boundary",
+      "closed-stdin",
+      "timeout",
+      "combined-output-limit",
+      "expected-classification",
+      "candidate-result-snapshot",
+      "cleanup-ownership"
+    ],
+    "implicitShellAllowed": false,
+    "outcomes": {
+      "ordinary-nonzero-exit": "failed-check-record",
+      "launch-failure": "broken-runner-no-check-record",
+      "wrong-executable": "broken-runner-no-check-record",
+      "timeout-without-declared-result": "broken-runner-no-check-record",
+      "output-limit-exceeded": "broken-runner-no-check-record",
+      "interruption": "broken-runner-no-check-record",
+      "candidate-mutation": "broken-runner-no-check-record",
+      "cleanup-not-guaranteed": "broken-runner-no-check-record"
+    },
+    "cleanupRequiredOutcomes": [
+      "success",
+      "ordinary-failure",
+      "infrastructure-failure",
+      "timeout",
+      "interruption"
+    ]
+  },
+  "compatibilityEvidence": {
+    "layers": [
+      "declared-constraints-and-public-claims",
+      "canonical-quality-runtime",
+      "exact-candidate-runtime-matrix",
+      "separate-supported-host-platform-floor",
+      "database-or-backend-portability-when-applicable",
+      "manual-or-live-evidence-when-applicable"
+    ],
+    "releaseOwnsFinalExecution": true,
+    "rowRequirements": [
+      "fresh-dependency-resolution-or-install",
+      "actual-requested-runtime-verification",
+      "package-or-host-bootstrap",
+      "meaningful-package-specific-smoke",
+      "exact-owned-cleanup"
+    ],
+    "hostPlatformFloorSeparateFromRuntimeMatrix": true,
+    "databaseCartesianProductRequiredByDefault": false,
+    "historicalInsecureFloorNormalInstallAuthority": false,
+    "higherRuntimeSupportMayChangeStaticAnalysis": false,
+    "normalQualityRuntimeIsAdopterDefined": true
+  },
+  "canonicalRunnerCurrentness": {
+    "genericContractOnly": true,
+    "canonicalAndPackageBytesAndDigestsCompared": true,
+    "synchronizationRequiresWritableAuthority": true,
+    "missingOrStaleRunnerBlocksWhenRequired": true,
+    "packageSmokeIsSeparate": true,
+    "differingValidPackageSmokeOverwritten": false,
+    "installModeRequiresMeaningfulPackageSmoke": true,
+    "adapterOwnsRunnerImplementationAndCleanupSemantics": true
+  },
+  "evidenceReuse": {
+    "decisionMustBeExplicit": true,
+    "unchangedProofFields": [
+      "runtime-source",
+      "dependency-requirements",
+      "dependency-resolution",
+      "runtime-and-host-platform-constraints",
+      "required-extensions",
+      "compatibility-tooling"
+    ],
+    "reuseOnlyUnaffectedRows": true,
+    "expensiveRowsRerunForCeremony": false
+  },
+  "stagedChannelEvidenceReuse": {
+    "unchangedProofFields": ["candidate-runtime-or-package-bytes", "dependency-resolution", "artifact-composition", "target-metadata", "support-promises", "channel-policy", "required-environment", "prior-evidence-boundary"],
+    "publicationThroughOneChannelInvalidatesUnchangedPackageEvidence": false,
+    "targetSpecificArtifactMetadataOrPolicyMayRequireRevalidation": true,
+    "revalidationIsProportionalToAffectedTargets": true
+  },
+  "lifecycleRecordAuthority": {
+    "ignoredRecordsMayBeAuthoritative": true,
+    "gitCleanlinessProvesRecordCurrentness": false,
+    "records": [
+      {"role": "release-preparation", "reconcile": "always"},
+      {"role": "code-audit", "reconcile": "only-when-release-preparation-invalidates-or-revalidates-audit-state-or-binding"},
+      {"role": "documentation", "reconcile": "only-when-documentation-work-is-triggered"},
+      {"role": "localization", "reconcile": "only-when-localization-work-is-triggered"}
+    ],
+    "reconcileBeforeCommitCheckpoint": true,
+    "bindApplicableRecordsAfterCommit": true,
+    "recordExactlyOneNextAction": true,
+    "chatHistoryIsNotRecoveryAuthority": true
+  },
+  "lifecycleStatus": {
+    "readinessField": "release-ready",
+    "readinessValues": [true, false],
+    "rowStates": ["pass", "fail", "stale", "partial", "unchecked", "not-applicable", "deferred", "hold", "broken-runner"],
+    "readinessAuthorityRole": "main-release-validator",
+    "immutableReadinessRecord": true,
+    "candidateMutationInvalidatesReadiness": true,
+    "componentResults": {
+      "candidate-or-artifact-validation": ["yes", "no"],
+      "preparation-per-applicable-target": ["yes", "no", "not-applicable"],
+      "publication-readiness-per-selected-target": ["yes", "no"],
+      "operation-readiness-for-selected-target-set": ["yes", "no"],
+      "lifecycle-per-unselected-applicable-channel": ["previously-published", "pending", "update-pending"],
+      "publication-result-per-executed-target": ["published", "failed", "partial", "cancelled"]
+    },
+    "notApplicableRequiresExactReason": true,
+    "applicableSelectedTargetForbidsPreparationNotApplicable": true,
+    "unknownOrContradictoryApplicabilityProducesNoAndOneResolutionAction": true,
+    "oneTargetSuccessImpliesAnotherTargetReadinessOrPublication": false,
+    "separateStates": ["release-ready", "publication-authorized", "published", "post-publication-verified"]
+  },
+  "publicationBoundary": {
+    "readinessAuthorizesPublication": false,
+    "requiresSeparateExplicitAuthority": true,
+    "publicationRecordReferencesReadinessOneWay": true,
+    "postPublicationRecordReferencesReadinessAndPublicationOneWay": true,
+    "laterRecordsMayRewriteReadiness": false
+  },
+  "accountabilityBoundary": {
+    "rolesAuthenticated": false,
+    "containsTools": false,
+    "refusesCertificationOutsideAuthority": true
+  },
+  "productBoundary": {
+    "provides": [
+      "specification",
+      "record-set",
+      "prompts",
+      "example",
+      "executable-mapping-tests"
+    ],
+    "doesNotProvide": [
+      "hostile-code-sandbox",
+      "build-system",
+      "package-manager",
+      "test-harness",
+      "vulnerability-scanner",
+      "signer",
+      "attestor",
+      "publisher",
+      "deployment-system",
+      "catalog-client",
+      "semantic-or-product-oracle"
+    ],
+    "licenseDeclared": true,
+    "standaloneDistributionDeclared": false,
+    "publicationReadinessDeclared": false,
+    "productAvailabilityDeclared": false,
+    "version1EvidenceAndEvaluationIntegrity": "unkeyed",
+    "version1EvidenceAndEvaluationArtifactsCryptographicallyLinked": false
+  }
+}

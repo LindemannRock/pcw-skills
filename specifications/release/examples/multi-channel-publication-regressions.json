@@ -1,0 +1,17 @@
+{
+  "one-channel-publication": {"channelIds": ["channel-a"], "selectedTargetIds": ["channel-a"], "publish": {"targetId": "channel-a", "destination": "destination-a"}},
+  "selected-subset-preserves-pending": {"channelIds": ["channel-a", "channel-b"], "selectedTargetIds": ["channel-a"], "dependencies": {"channel-a": []}},
+  "missing-owner-selection": {"authorityMutation": "missing"},
+  "cross-channel-evidence-isolated": {"selectedTargetIds": ["channel-a"], "publish": {"targetId": "channel-a", "destination": "destination-a"}},
+  "independent-unselected-does-not-block": {"selectedTargetIds": ["channel-a"], "dependencies": {"channel-a": []}},
+  "unselected-prerequisite-blocks": {"selectedTargetIds": ["channel-a"], "dependencies": {"channel-a": ["channel-b"]}},
+  "unqualified-readiness-rejected": {"claim": {"ready": true, "targetIds": []}},
+  "later-deferred-selection": {"priorSelectedTargetIds": ["channel-a"], "laterSelectedTargetIds": ["channel-b"], "unchangedIdentityKeys": ["candidate", "dependencies", "artifact:channel-b", "metadata:channel-b", "policy:channel-b", "environment:channel-b", "evidence-boundary"], "changedIdentityKeys": ["metadata:channel-a"]},
+  "proportional-invalidation": {"changedIdentityKeys": ["artifact:channel-b", "metadata:channel-b"]},
+  "undeclared-publication": {"publish": {"targetId": "channel-x", "destination": "destination-x"}},
+  "forbidden-deferred-channel-mutation": {"targetId": "channel-b", "attemptedStates": ["not-applicable", "published"]},
+  "target-selection-authority": {"mutations": ["missing", "wrong-reference", "wrong-targets", "stale", "provider-supplied", "wrong-destination"]},
+  "simultaneous-needs-all": {"selectedTargetIds": ["channel-a", "channel-b"]},
+  "no-external-channel": {"channelIds": []},
+  "recovery-preserves-staged-state": {"completedTargetIds": ["channel-a"], "operationState": "accepted", "nextAction": "start-future-channel-b-operation"}
+}

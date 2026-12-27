@@ -1,0 +1,23 @@
+{
+  "name": "@proof-carrying-workflows/documentation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "*.md",
+    "contract.json",
+    "examples",
+    "prompts",
+    "standards",
+    "templates"
+  ],
+  "devDependencies": {
+    "@proof-carrying-workflows/kernel": "0.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

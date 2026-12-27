@@ -1,0 +1,45 @@
+{
+  "nonChannel": {
+    "packageIntent": "dependency-floor",
+    "channelApplicability": "not-applicable",
+    "reason": "source-backed shared package outside the channel",
+    "publicationStatus": "not-applicable",
+    "governingScope": "normal-package-release",
+    "positioningReady": "not-applicable",
+    "distributionPreparation": "not-applicable",
+    "packageValidation": "yes",
+    "releaseReady": "yes"
+  },
+  "applicablePrePublic": {
+    "packageIntent": "dependency-floor",
+    "channelApplicability": "applicable",
+    "publicationStatus": "pre-public",
+    "packageTagsExist": true,
+    "registryHistoryExists": true,
+    "governingScope": "first-public-distribution-preparation",
+    "canonicalReadinessRecordCreatedBeforePositioning": true,
+    "provisionalPositioningStopsLaterWork": true,
+    "completedPositioningLeavesPackageBlocker": true
+  },
+  "publicNormal": {
+    "channelApplicability": "applicable",
+    "publicationStatus": "public",
+    "channelOwnedFieldsChanged": false,
+    "governingScope": "normal-package-release",
+    "positioningReady": "not-applicable",
+    "distributionPreparation": "not-applicable"
+  },
+  "publicMetadataUpdate": {
+    "channelApplicability": "applicable",
+    "publicationStatus": "listing-update",
+    "channelOwnedFieldsChanged": true,
+    "positioningReady": "yes-or-no-not-na",
+    "distributionPreparation": "yes-or-no-not-na"
+  },
+  "unknownApplicability": {
+    "channelApplicability": "unknown-or-contradictory",
+    "guessedClassification": false,
+    "componentResults": ["no", "no", "no", "no"],
+    "nextActions": 1
+  }
+}

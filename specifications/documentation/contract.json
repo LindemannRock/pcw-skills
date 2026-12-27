@@ -1,0 +1,41 @@
+{
+  "format": "proof-carrying-workflows.documentation-contract",
+  "version": "1",
+  "modes": ["review-only", "authorized-update", "create", "change-triggered"],
+  "roles": ["authority-issuer", "discovery-session", "documentation-writer", "main-validator"],
+  "operations": [
+    {"id": "review", "prompt": "prompts/start-review-only.md", "role": "discovery-session", "writesDocumentation": false},
+    {"id": "prepare-update", "prompt": "prompts/start-authorized-update.md", "role": "authority-issuer", "writesDocumentation": false},
+    {"id": "prepare-create", "prompt": "prompts/start-create.md", "role": "authority-issuer", "writesDocumentation": false},
+    {"id": "prepare-change-triggered", "prompt": "prompts/start-change-triggered.md", "role": "authority-issuer", "writesDocumentation": false},
+    {"id": "write", "prompt": "prompts/run-authorized-writer.md", "role": "documentation-writer", "writesDocumentation": true},
+    {"id": "revalidate", "prompt": "prompts/revalidate-documentation.md", "role": "main-validator", "writesDocumentation": false}
+  ],
+  "records": [
+    {
+      "id": "lifecycle",
+      "template": "templates/lifecycle-record.md",
+      "requiredHeadings": ["Authority and baseline", "Scope contract", "Record index", "Mode progress", "Completion axes", "Illustration status", "Invalidation ledger", "Current status", "Next session handoff"]
+    },
+    {
+      "id": "writer-authority-and-return",
+      "template": "templates/authorized-edit-handoff.md",
+      "requiredHeadings": ["Frozen writer authority", "Writer reconfirmation", "Writer return"]
+    },
+    {
+      "id": "independent-revalidation",
+      "template": "templates/revalidation-report.md",
+      "requiredHeadings": ["Validator boundary", "Authority and diff review", "Inventory and coverage review", "Completion-axis decision", "Evidence and safety", "Illustration status", "Decision"]
+    }
+  ],
+  "completionAxes": ["accuracy", "coverage", "audience-usefulness", "integrity", "examples-and-commands", "metadata-and-version-coherence"],
+  "axisStates": ["current", "failed", "stale", "unchecked", "not-applicable", "blocked"],
+  "illustrationStates": ["not-required", "ready", "planned", "missing", "stale", "blocked"],
+  "lifecycleStatus": {
+    "field": "documentation-current",
+    "current": true,
+    "notCurrent": false,
+    "partialRequiresUncheckedScope": true,
+    "currentnessAuthorityRole": "main-validator"
+  }
+}

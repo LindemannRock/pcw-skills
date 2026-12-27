@@ -1,0 +1,147 @@
+{
+  "format": "proof-carrying-workflows.release-chain-regressions",
+  "version": "1",
+  "supportedIdentityTransformations": [
+    "direct-fast-forward",
+    "merge-commit",
+    "squash-integration",
+    "rebase-or-cherry-pick",
+    "generated-release-commit",
+    "external-immutable-artifact-without-vcs-tag"
+  ],
+  "advancedState": {
+    "plan": {
+      "id": "plan:northstar-release",
+      "digest": "digest:release-plan",
+      "mechanismAdapter": "adapter:release-generator",
+      "integrationStrategy": "merge-commit",
+      "publicationMechanism": "adapter:artifact-publication",
+      "previousPublicationBoundary": "commit:previous-publication",
+      "completeReleaseRange": ["commit:previous-publication", "commit:candidate-owner"],
+      "candidateIdentity": {
+        "commit": "commit:candidate-owner",
+        "parent": "commit:candidate-parent",
+        "tree": "tree:candidate",
+        "pathsAndModes": [
+          {"path": "package/manifest.json", "mode": "file"},
+          {"path": "release/notes.md", "mode": "file"}
+        ],
+        "byteDigest": "digest:candidate-bytes",
+        "deltaDigest": "digest:candidate-delta"
+      },
+      "assignments": {
+        "owner-ref-update": {"actor": "owner:release", "adapter": "adapter:repository", "authority": "authority:owner-ref-update"},
+        "generated-metadata": {"actor": "automation:release-generator", "adapter": "adapter:release-generator", "authority": "authority:generated-metadata"},
+        "metadata-adjustment": {"actor": "automation:metadata-normalizer", "adapter": "adapter:metadata-normalizer", "authority": "authority:metadata-normalization"},
+        "integration": {"actor": "owner:integration", "adapter": "adapter:repository", "authority": "authority:integration"},
+        "immutable-reference": {"actor": "automation:publisher", "adapter": "adapter:artifact-publication", "authority": "authority:publication"},
+        "artifact": {"actor": "automation:publisher", "adapter": "adapter:artifact-publication", "authority": "authority:publication"},
+        "publication": {"actor": "automation:publisher", "adapter": "adapter:artifact-publication", "authority": "authority:publication"}
+      },
+      "approvals": [
+        {"id": "approval:candidate", "timing": "before"},
+        {"id": "approval:metadata-normalization", "timing": "before"},
+        {"id": "approval:integration", "timing": "before"},
+        {"id": "approval:publication", "timing": "before"}
+      ],
+      "expectedTransitions": [
+        {"id": "transition:owner-ref-update", "type": "reference-update", "assignment": "owner-ref-update", "before": "ref:primary@candidate-parent", "after": "ref:primary@candidate-owner", "pathsAndModes": [], "purpose": "publish-candidate-reference", "checks": ["candidate-reference-target"], "invalidation": []},
+        {"id": "transition:generated-metadata", "type": "generated-release-metadata", "assignment": "generated-metadata", "before": "commit:candidate-owner", "after": "commit:generated-metadata", "pathsAndModes": [{"path": "package/manifest.json", "mode": "file"}, {"path": "release/notes.md", "mode": "file"}], "purpose": "generate-release-metadata", "checks": ["generated-paths", "version-consistency"], "invalidation": ["metadata-consistency"]},
+        {"id": "transition:metadata-adjustment", "type": "authorized-release-adjustment", "assignment": "metadata-adjustment", "before": "commit:generated-metadata", "after": "commit:metadata-adjustment", "pathsAndModes": [{"path": "release/notes.md", "mode": "file"}], "purpose": "normalize-one-release-date-field", "checks": ["exact-field-transformation"], "invalidation": ["release-notes-format"]},
+        {"id": "transition:integration", "type": "integration", "assignment": "integration", "before": "commit:metadata-adjustment", "after": "commit:integration", "pathsAndModes": [{"path": "package/manifest.json", "mode": "file"}, {"path": "release/notes.md", "mode": "file"}], "purpose": "integrate-declared-release-chain", "checks": ["merge-parent-relationship", "integrated-tree"], "invalidation": []},
+        {"id": "transition:immutable-reference", "type": "immutable-reference", "assignment": "immutable-reference", "before": "commit:integration", "after": "ref:release-1", "pathsAndModes": [], "purpose": "create-immutable-release-reference", "checks": ["reference-target"], "invalidation": []},
+        {"id": "transition:artifact", "type": "artifact-build", "assignment": "artifact", "before": "ref:release-1", "after": "artifact:release-1", "pathsAndModes": [], "purpose": "build-release-artifact", "checks": ["artifact-manifest", "artifact-digest", "package-boundary"], "invalidation": []},
+        {"id": "transition:publication", "type": "publication", "assignment": "publication", "before": "artifact:release-1", "after": "publication:release-1", "pathsAndModes": [], "purpose": "publish-declared-artifact", "checks": ["publication-source", "publication-status"], "invalidation": []}
+      ],
+      "evidenceReuse": {
+        "runtimePackageBytesUnchanged": true,
+        "dependencyResolutionUnchanged": true,
+        "artifactCompositionVerified": true,
+        "completePackageGateRerunRequired": false
+      },
+      "failureRecovery": {
+        "undeclaredTransition": "stop-closed",
+        "cancellation": "retain-last-proven-transition-and-one-next-action",
+        "restart": "reload-durable-state-and-observe",
+        "advancedState": "reconstruct-complete-chain"
+      },
+      "immutableReferencePolicy": {"required": true, "identity": "ref:release-1", "target": "commit:integration"},
+      "artifactRequirements": {"required": true, "identity": "artifact:release-1", "source": "commit:integration", "manifestDigest": "digest:artifact-manifest", "byteDigest": "digest:artifact-bytes", "packageBoundaryDigest": "digest:package-boundary"},
+      "publicationRequirements": {"required": true, "identity": "publication:release-1", "version": "version:release-1", "sourceReference": "ref:release-1", "artifactByteDigest": "digest:artifact-bytes", "status": "published"},
+      "nextAction": "reconcile-observed-release-chain"
+    },
+    "observed": {
+      "durableStatePresent": true,
+      "usesChatHistory": false,
+      "operationState": "RETURNED",
+      "dispatchRequested": false,
+      "approvalTiming": "before",
+      "currentHead": "commit:integration",
+      "releaseAncestry": ["commit:previous-publication", "commit:candidate-parent", "commit:candidate-owner", "commit:generated-metadata", "commit:metadata-adjustment", "commit:integration"],
+      "candidateProof": {
+        "commit": "commit:candidate-owner",
+        "parent": "commit:candidate-parent",
+        "tree": "tree:candidate",
+        "pathsAndModes": [
+          {"path": "package/manifest.json", "mode": "file"},
+          {"path": "release/notes.md", "mode": "file"}
+        ],
+        "byteDigest": "digest:candidate-bytes",
+        "deltaDigest": "digest:candidate-delta"
+      },
+      "transitions": [
+        {"id": "transition:owner-ref-update", "type": "reference-update", "assignment": "owner-ref-update", "actor": "owner:release", "adapter": "adapter:repository", "authority": "authority:owner-ref-update", "before": "ref:primary@candidate-parent", "after": "ref:primary@candidate-owner", "pathsAndModes": [], "purpose": "publish-candidate-reference", "checks": ["candidate-reference-target"], "invalidation": []},
+        {"id": "transition:generated-metadata", "type": "generated-release-metadata", "assignment": "generated-metadata", "actor": "automation:release-generator", "adapter": "adapter:release-generator", "authority": "authority:generated-metadata", "before": "commit:candidate-owner", "after": "commit:generated-metadata", "pathsAndModes": [{"path": "package/manifest.json", "mode": "file"}, {"path": "release/notes.md", "mode": "file"}], "purpose": "generate-release-metadata", "checks": ["generated-paths", "version-consistency"], "invalidation": ["metadata-consistency"]},
+        {"id": "transition:metadata-adjustment", "type": "authorized-release-adjustment", "assignment": "metadata-adjustment", "actor": "automation:metadata-normalizer", "adapter": "adapter:metadata-normalizer", "authority": "authority:metadata-normalization", "before": "commit:generated-metadata", "after": "commit:metadata-adjustment", "pathsAndModes": [{"path": "release/notes.md", "mode": "file"}], "purpose": "normalize-one-release-date-field", "checks": ["exact-field-transformation"], "invalidation": ["release-notes-format"]},
+        {"id": "transition:integration", "type": "integration", "assignment": "integration", "actor": "owner:integration", "adapter": "adapter:repository", "authority": "authority:integration", "before": "commit:metadata-adjustment", "after": "commit:integration", "pathsAndModes": [{"path": "package/manifest.json", "mode": "file"}, {"path": "release/notes.md", "mode": "file"}], "purpose": "integrate-declared-release-chain", "checks": ["merge-parent-relationship", "integrated-tree"], "invalidation": []},
+        {"id": "transition:immutable-reference", "type": "immutable-reference", "assignment": "immutable-reference", "actor": "automation:publisher", "adapter": "adapter:artifact-publication", "authority": "authority:publication", "before": "commit:integration", "after": "ref:release-1", "pathsAndModes": [], "purpose": "create-immutable-release-reference", "checks": ["reference-target"], "invalidation": []},
+        {"id": "transition:artifact", "type": "artifact-build", "assignment": "artifact", "actor": "automation:publisher", "adapter": "adapter:artifact-publication", "authority": "authority:publication", "before": "ref:release-1", "after": "artifact:release-1", "pathsAndModes": [], "purpose": "build-release-artifact", "checks": ["artifact-manifest", "artifact-digest", "package-boundary"], "invalidation": []},
+        {"id": "transition:publication", "type": "publication", "assignment": "publication", "actor": "automation:publisher", "adapter": "adapter:artifact-publication", "authority": "authority:publication", "before": "artifact:release-1", "after": "publication:release-1", "pathsAndModes": [], "purpose": "publish-declared-artifact", "checks": ["publication-source", "publication-status"], "invalidation": []}
+      ],
+      "integration": {"strategy": "merge-commit", "identity": "commit:integration", "parents": ["commit:candidate-owner", "commit:metadata-adjustment"]},
+      "immutableReference": {"identity": "ref:release-1", "target": "commit:integration"},
+      "artifact": {"identity": "artifact:release-1", "source": "commit:integration", "manifestDigest": "digest:artifact-manifest", "byteDigest": "digest:artifact-bytes", "packageBoundaryDigest": "digest:package-boundary"},
+      "publication": {"identity": "publication:release-1", "version": "version:release-1", "sourceReference": "ref:release-1", "artifactByteDigest": "digest:artifact-bytes", "status": "published"},
+      "validator": "validator:independent-release",
+      "durableRecords": {"release": "awaiting-owner-commit", "audit": "current-at-candidate", "documentation": "current-at-candidate", "localization": "current-at-candidate"},
+      "autoReconcileDurableRecords": true
+    },
+    "expected": {
+      "accepted": true,
+      "candidateCurrentHead": false,
+      "finalIntegrationIdentity": "commit:integration",
+      "immutableReferenceIdentity": "ref:release-1",
+      "artifactIdentity": "artifact:release-1",
+      "publicationIdentity": "publication:release-1",
+      "releaseStatus": "released-current",
+      "reusedPackageGates": true,
+      "completePackageGateReruns": 0,
+      "nextAction": null
+    }
+  },
+  "immediateBinding": {
+    "candidateIdentity": "commit:immediate-candidate",
+    "currentHead": "commit:immediate-candidate",
+    "parentMatches": true,
+    "treePathModeByteDigestMatches": true,
+    "laterTransitions": [],
+    "expected": {"accepted": true, "path": "immediate-owner-commit-binding", "extraExecutionPlanDispatches": 0, "nextAction": "await-separate-release-authority"}
+  },
+  "negativeScenarios": [
+    {"id": "candidate-missing-from-release-ancestry", "expectedReason": "candidate-not-in-declared-release-ancestry"},
+    {"id": "candidate-tree-path-mode-digest-mismatch", "expectedReason": "candidate-identity-mismatch"},
+    {"id": "unexpected-runtime-source-commit", "expectedReason": "undeclared-transition"},
+    {"id": "undeclared-metadata-rewrite", "expectedReason": "transition-purpose-mismatch"},
+    {"id": "declared-transformation-extra-path", "expectedReason": "transition-path-mode-mismatch"},
+    {"id": "generated-metadata-wrong-assignment-adapter", "expectedReason": "transition-assignment-mismatch"},
+    {"id": "integration-strategy-mismatch", "expectedReason": "integration-strategy-mismatch"},
+    {"id": "immutable-reference-wrong-target", "expectedReason": "immutable-reference-target-mismatch"},
+    {"id": "artifact-digest-or-manifest-mismatch", "expectedReason": "artifact-identity-mismatch"},
+    {"id": "publication-wrong-source", "expectedReason": "publication-source-mismatch"},
+    {"id": "coordinator-retroactive-approval", "expectedReason": "retroactive-approval-forbidden"},
+    {"id": "implementer-self-validation", "expectedReason": "validator-not-independent"},
+    {"id": "durable-records-left-stale", "expectedReason": "durable-record-reconciliation-required"},
+    {"id": "duplicate-dispatch-after-running-or-complete", "expectedReason": "duplicate-dispatch-forbidden"},
+    {"id": "recovery-uses-chat-history", "expectedReason": "durable-recovery-state-required"}
+  ]
+}

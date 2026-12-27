@@ -1,0 +1,65 @@
+{
+  "format": "proof-carrying-workflows.localization-contract",
+  "version": "1",
+  "modes": ["bootstrap", "review-repair", "authorized-update", "change-triggered", "read-only-audit"],
+  "roles": ["authority-issuer", "discovery-session", "localization-writer", "main-validator"],
+  "operations": [
+    {"id": "prepare-bootstrap", "prompt": "prompts/start-bootstrap.md", "role": "authority-issuer", "writesLocaleResources": false},
+    {"id": "prepare-review-repair", "prompt": "prompts/start-review-repair.md", "role": "authority-issuer", "writesLocaleResources": false},
+    {"id": "prepare-authorized-update", "prompt": "prompts/start-authorized-update.md", "role": "authority-issuer", "writesLocaleResources": false},
+    {"id": "prepare-change-triggered", "prompt": "prompts/start-change-triggered.md", "role": "authority-issuer", "writesLocaleResources": false},
+    {"id": "audit", "prompt": "prompts/start-read-only-audit.md", "role": "discovery-session", "writesLocaleResources": false},
+    {"id": "write", "prompt": "prompts/run-authorized-writer.md", "role": "localization-writer", "writesLocaleResources": true},
+    {"id": "revalidate", "prompt": "prompts/revalidate-localization.md", "role": "main-validator", "writesLocaleResources": false}
+  ],
+  "records": [
+    {
+      "id": "lifecycle",
+      "template": "templates/lifecycle-record.md",
+      "requiredHeadings": ["Frozen run", "Change-triggered chain", "Writer result", "Canonical status (main validator only)"]
+    },
+    {
+      "id": "writer-authority-and-return",
+      "template": "templates/authorized-writer-handoff.md",
+      "requiredHeadings": ["Frozen authority (issuer completes before delegation; writer must not edit)", "Writer return (proposal, not canonical disposition)"]
+    },
+    {
+      "id": "independent-revalidation",
+      "template": "templates/revalidation-report.md",
+      "requiredHeadings": ["Validator boundary", "Authority and transitions", "Scope and truth", "Evidence", "Decision"]
+    }
+  ],
+  "portability": {
+    "localeCountFixed": false,
+    "frameworkNeutral": true
+  },
+  "transitionModel": {
+    "owningTrigger": "S0-to-S1",
+    "localizationCorrection": "S1-to-S2",
+    "noCorrection": "S1-to-S1-coherent-empty",
+    "correctionDeniesSource": true
+  },
+  "semanticReview": {
+    "independent": true,
+    "qualifiedReviewerKinds": ["human", "automated-system"]
+  },
+  "kernelDecision": {
+    "acceptMeans": "eligible-for-independent-localization-revalidation",
+    "establishesLifecycleCurrentness": false
+  },
+  "statusVocabulary": {
+    "candidateClasses": ["source-verified-local-fix", "context-allowed-difference", "needs-source-verification", "needs-policy-or-authority-decision"],
+    "localeStates": ["required", "optional", "intentionally-excluded", "unchecked", "blocked", "partial"],
+    "rowStates": ["current", "failed", "stale", "unchecked", "blocked", "partial", "intentionally-excluded", "not-applicable"],
+    "lifecycleField": "localization-current",
+    "current": true,
+    "notCurrent": false,
+    "partialRequiresUncheckedScope": true,
+    "currentnessAuthorityRole": "main-validator"
+  },
+  "evidenceKinds": [
+    {"id": "structural", "resultBound": true, "mayEstablishSemanticQuality": false},
+    {"id": "independent-semantic", "resultBound": true, "mayEstablishSemanticQuality": true},
+    {"id": "runner-event", "resultBound": false, "isCheckEvidence": false}
+  ]
+}
