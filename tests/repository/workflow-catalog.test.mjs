@@ -7,7 +7,7 @@ import path from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 
-import {getCraftPluginProfile} from '@proof-carrying-workflows/craft-plugin-profile';
+
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const catalogPath = path.join(root, 'specifications/catalog.json');
@@ -109,26 +109,10 @@ function checkCatalogEntries(workflows) {
   return ids;
 }
 
-function checkCraftCoverage(ids) {
-  for (const {id} of getCraftPluginProfile().workflows) {
-    assert.ok(ids.has(id), `Missing Craft workflow ${id}`);
-  }
-}
-
-test('Craft can select its workflows from a larger catalog in any order', async () => {
+test('catalog rejects duplicate IDs and unsupported versions', async () => {
   const {workflows} = await readCatalog();
-  checkCraftCoverage(checkCatalogEntries(workflows));
-  const extra = {id: 'example-project-check', version: '1'};
-  checkCraftCoverage(checkCatalogEntries([extra, ...workflows.slice().reverse()]));
-});
-
-test('catalog rejects duplicate IDs and unsupported versions, and Craft requires all its guides', async () => {
-  const {workflows} = await readCatalog();
-  const required = getCraftPluginProfile().workflows[0].id;
   assert.throws(() => checkCatalogEntries([...workflows, workflows[0]]), /Duplicate workflow/u);
-  assert.throws(() => checkCatalogEntries([{id: required, version: '2'}]), /Unsupported version/u);
-  const remaining = checkCatalogEntries(workflows.filter(({id}) => id !== required));
-  assert.throws(() => checkCraftCoverage(remaining), /Missing Craft workflow/u);
+  assert.throws(() => checkCatalogEntries([{id: 'example', version: '2'}]), /Unsupported version/u);
 });
 
 test('each workflow guide directory has a catalog entry', async () => {
@@ -154,7 +138,7 @@ test('workflow catalog paths are safe, canonical, and present', async () => {
 
 test('workflow content digests reproduce from complete portable specification bundles', async () => {
   const catalog = await readCatalog();
-  const inputs = JSON.parse(await readFile(path.join(root, 'packages/product/cli/scripts/distribution-files.json'), 'utf8'));
+  const inputs = JSON.parse(await readFile(path.join(root, 'distribution-files.json'), 'utf8'));
   for (const workflow of catalog.workflows) {
     const prefix = path.posix.dirname(workflow.entrypoint) + '/';
     const shipped = inputs.filter(file => file.startsWith(prefix)).sort(compareUtf8);
@@ -218,4 +202,11 @@ test('workflow bundle scanning rejects symbolic links and non-regular entries', 
     }, fixtureRoot), /unsupported entry/u);
     await rm(link);
   }
+});
+
+test('optional PCW links match every catalog entry', async () => {
+  const {default: source} = await import('../../pcw-source.json', {with: {type: 'json'}});
+  const catalog = await readCatalog();
+  assert.deepEqual(source, {version: 1, workflows: Object.fromEntries(
+    catalog.workflows.map(({id, entrypoint}) => [id, entrypoint]))});
 });

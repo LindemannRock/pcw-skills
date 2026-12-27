@@ -1,0 +1,17 @@
+{
+  "name": "@lindemannrock/pcw-workflows",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "specifications/audit",
+    "specifications/documentation",
+    "specifications/localization",
+    "specifications/release"
+  ],
+  "devDependencies": {
+    "@proof-carrying-workflows/kernel": "file:../proof-carrying-workflows/packages/core/kernel"
+  },
+  "scripts": {
+    "test": "node --test tests/repository/*.test.mjs && npm run test --workspaces --if-present"
+  }
+}

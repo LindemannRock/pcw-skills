@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "workflows": {
+    "audit": "specifications/audit/workflow.md",
+    "documentation": "specifications/documentation/workflow.md",
+    "localization": "specifications/localization/workflow.md",
+    "release": "specifications/release/workflow.md"
+  }
+}
