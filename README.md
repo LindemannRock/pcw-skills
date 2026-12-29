@@ -2,6 +2,12 @@
 
 Choose a guide when it fits your project. Each guide can be read directly or adapted to your own policies. PCW runs independently of this repository. The entry points in `pcw-source.json` support the aliases shown below.
 
+## Releases
+
+The four skills are versioned together, independently of PCW core. Choose a [tagged release](https://github.com/LindemannRock/pcw-workflows/releases) to keep a stable copy. The main branch includes changes awaiting release. Each workflow also has its own content digest in the catalog.
+
+Release Please prepares a changelog and version update for review. Merging the release pull request creates the GitHub release and tag. No npm package is published.
+
 ## How checks are chosen
 
 These guides are project methods. Each links to external references and asks the reviewer to identify which requirements actually apply. A passing review covers only its recorded criteria and evidence.

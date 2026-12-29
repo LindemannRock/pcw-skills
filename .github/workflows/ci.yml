@@ -1,0 +1,34 @@
+name: CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  workflows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: pcw-workflows
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: LindemannRock/proof-carrying-workflows
+          ref: 51794c659404b10d3d1a17e362defeaf70f50c2a
+          path: proof-carrying-workflows
+          sparse-checkout: packages/core/kernel
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - name: Test workflows, catalog and installed skills
+        working-directory: pcw-workflows
+        run: |
+          npm ci --ignore-scripts --no-audit
+          npm test
