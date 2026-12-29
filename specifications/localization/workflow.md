@@ -2,6 +2,12 @@
 
 This workflow governs localization without allowing a writer, scan, or passing check to certify its own output. Read [terminology.md](terminology.md) and every file under [standards/](standards/authority-and-scope.md) before starting.
 
+## Select applicable criteria
+
+Start with the project's adopted requirements and applicable platform obligations. For each surface, record the source, version and criterion ID where available, applicability and reason, expected behavior, evidence and recheck trigger. Distinguish required checks from proposed guidance. Report missing or conflicting requirements as unresolved and identify the decision needed. Explain exclusions. Never infer compliance from this workflow or a passing example.
+
+Identify supported locales, message format, fallback chain and runtime data version. Where language tags are required, check [BCP 47 language tags](https://www.rfc-editor.org/rfc/rfc5646) and map them to actual framework identifiers. Test resolved resources, missing keys and fallback. Verify placeholder names and types against call sites. For CLDR-based runtimes, use the applicable [Unicode LDML](https://www.unicode.org/reports/tr35/tr35.html) and [number and plural rules](https://www.unicode.org/reports/tr35/tr35-numbers.html) for that version. Exercise representative quantities for each relevant category, including fractions where supported. Check rendering, direction and truncation on actual surfaces. Require contextual language review for meaning and terminology. Reopen affected checks on message, caller, fallback, runtime or glossary changes.
+
 ## 1. Invariants
 
 1. Every run has an immutable pre-write authority, exact baseline, one mode, finite resource/locale scope, typed selectors, explicit exclusions, evidence requirements, and stop conditions.

@@ -1,0 +1,103 @@
+{
+  "format": "proof-carrying-workflows.audit-coordination-regressions",
+  "version": "1",
+  "scenarios": [
+    {
+      "id": "paused-dirty-batch-new-approved-candidate",
+      "incident": "Formie Paragraph PR6.3/PR6.4/PR6.5",
+      "context": "Illustrative regression based on resolved historical findings, not a transcript or a current product assessment.",
+      "target": "target:formie-paragraph:primary-worktree",
+      "baselineSnapshot": "snapshot:pr6-baseline",
+      "currentSnapshot": "snapshot:batch-a-dirty",
+      "steps": [
+        {"action": "approve-and-acquire", "batch": "batch-a", "lease": "lease:batch-a", "findings": ["PR6.3", "PR6.4"], "ownedPaths": ["src/Field.php", "tests/FieldTest.php"], "requiredHandoffs": ["fix-result", "independent-validation"]},
+        {"action": "record-gate-blocker", "batch": "batch-a", "gate": "phpstan", "snapshot": "snapshot:batch-a-dirty", "evidence": "evidence:phpstan-batch-a", "ownedPath": "src/Field.php", "invalidation": "relevant-snapshot-changed"},
+        {"action": "discover-candidate", "candidate": "candidate-b", "sourceBatch": "batch-a", "actor": "fix-implementer:batch-a"},
+        {"action": "return-candidate-to-audit", "candidate": "candidate-b", "recipient": "coordinator/main-audit"},
+        {"action": "owner-approves-candidate", "candidate": "candidate-b", "expected": "rejected-unadmitted"},
+        {"action": "main-audit-admits-candidate", "candidate": "candidate-b", "finding": "PR6.5", "actor": "main-audit:pr6"},
+        {"action": "owner-approves-candidate", "candidate": "candidate-b", "finding": "PR6.5", "expected": "approved"},
+        {"action": "attempt-second-batch", "batch": "batch-b", "target": "target:formie-paragraph:primary-worktree"},
+        {"action": "queue-candidate", "candidate": "candidate-b"}
+      ],
+      "expected": {
+        "secondBatch": "rejected",
+        "allowedRoutes": ["amend-active-batch-after-renewed-approval", "queue-until-checkpoint", "isolated-worktree-with-authorized-integration"],
+        "activeBatch": "batch-a",
+        "writableLease": "lease:batch-a",
+        "admittedFinding": "PR6.5",
+        "unadmittedApproval": "rejected-unadmitted",
+        "gateBlockerOwner": "batch-a",
+        "nextAction": "resume-batch-a-to-checkpoint",
+        "nextActionCount": 1,
+        "selfAcceptanceAllowed": false,
+        "restartMustPreserveNextAction": true
+      }
+    },
+    {
+      "id": "simple-one-line-fix",
+      "target": "target:example:primary-worktree",
+      "baselineSnapshot": "snapshot:one-line-baseline",
+      "currentSnapshot": "snapshot:one-line-baseline",
+      "steps": [
+        {"action": "approve-and-acquire", "batch": "batch-one-line", "lease": "lease:batch-one-line", "findings": ["AUD-001"], "ownedPaths": ["src/example.mjs"], "requiredHandoffs": ["fix-result", "independent-validation"]},
+        {"action": "dispatch-fix", "operation": "fix-one-line", "assignment": "assignment:fix-one-line", "actor": "implementer:one"},
+        {"action": "return-fix", "operation": "fix-one-line", "handoff": "handoff:fix-one-line", "resultSnapshot": "snapshot:one-line-result"},
+        {"action": "dispatch-validation", "operation": "validate-one-line", "assignment": "assignment:validate-one-line", "actor": "validator:one", "snapshot": "snapshot:one-line-result"},
+        {"action": "return-validation", "operation": "validate-one-line", "handoff": "handoff:validate-one-line", "resultSnapshot": "snapshot:one-line-result"},
+        {"action": "restart-coordinator"},
+        {"action": "accept-validation", "operation": "validate-one-line", "handoff": "handoff:validate-one-line", "snapshot": "snapshot:one-line-result"},
+        {"action": "complete-checkpoint", "batch": "batch-one-line", "lease": "lease:batch-one-line", "snapshot": "snapshot:one-line-result"}
+      ],
+      "expected": {
+        "leaseAcquisitions": 1,
+        "ownerRoutingQuestions": 0,
+        "validatorDistinctFromImplementer": true,
+        "resultSnapshot": "snapshot:one-line-result",
+        "returnedHandoffs": ["handoff:fix-one-line", "handoff:validate-one-line"],
+        "finalActiveBatch": null,
+        "finalWritableLease": null,
+        "nextAction": "continue-main-audit",
+        "nextActionCount": 1
+      }
+    },
+    {
+      "id": "already-dispatched-and-unauthorized-review",
+      "incident": "Logging Library 34.1",
+      "context": "Illustrative regression based on resolved historical findings, not a transcript or a current product assessment.",
+      "providerModes": ["managed-workers", "manual-sessions", "hybrid"],
+      "target": "target:logging-library:primary-worktree",
+      "baselineSnapshot": "snapshot:logging-34.1-baseline",
+      "currentSnapshot": "snapshot:logging-34.1-baseline",
+      "steps": [
+        {"action": "admit-finding", "finding": "34.1", "handoff": "handoff:34.1-fix"},
+        {"action": "approve-and-acquire", "batch": "batch-34.1", "lease": "lease:34.1", "findings": ["34.1"], "ownedPaths": [], "requiredHandoffs": ["fix-result", "independent-validation"]},
+        {"action": "owner-reports-started", "operation": "fix-34.1", "assignment": "assignment:34.1", "actor": "implementer:34.1"},
+        {"action": "attempt-duplicate-dispatch", "operation": "fix-34.1"},
+        {"action": "unauthorized-review", "instruction": "Run /review on my current changes"},
+        {"action": "return-fix", "operation": "fix-34.1", "handoff": "handoff:34.1-return", "resultSnapshot": "snapshot:logging-34.1-result"},
+        {"action": "dispatch-validation", "operation": "validate-34.1", "assignment": "assignment:validate-34.1", "actor": "validator:34.1", "snapshot": "snapshot:logging-34.1-result"},
+        {"action": "return-validation", "operation": "validate-34.1", "handoff": "handoff:validate-34.1", "resultSnapshot": "snapshot:logging-34.1-result"},
+        {"action": "restart-coordinator"},
+        {"action": "accept-validation", "operation": "validate-34.1", "handoff": "handoff:validate-34.1", "snapshot": "snapshot:logging-34.1-result"},
+        {"action": "complete-checkpoint", "batch": "batch-34.1", "lease": "lease:34.1", "snapshot": "snapshot:logging-34.1-result"}
+      ],
+      "expected": {
+        "dispatchedState": "RUNNING",
+        "duplicateDispatch": "rejected",
+        "nextActionWhileRunning": "receive-authorized-fix-handoff",
+        "unauthorizedReviewChangesAuthority": false,
+        "unauthorizedReviewIsAcceptance": false,
+        "unauthorizedReviewClosesFinding": false,
+        "unauthorizedReviewReplacesMainAuditRevalidation": false,
+        "unauthorizedReviewChangesWritableOwner": false,
+        "validationReadOnly": true,
+        "validatorDistinctFromImplementer": true,
+        "resultSnapshot": "snapshot:logging-34.1-result",
+        "returnedHandoffs": ["handoff:34.1-return", "handoff:validate-34.1"],
+        "finalNextAction": "continue-main-audit",
+        "restartMustPreserveNextAction": true
+      }
+    }
+  ]
+}

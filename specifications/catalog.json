@@ -13,28 +13,28 @@
       "version": "1",
       "entrypoint": "specifications/audit/workflow.md",
       "adoptionGuide": "specifications/audit/adopting-the-workflow.md",
-      "contentDigest": "sha256:b61da92c999c252f1beb30926fe569a45f1222fbc4cbd66a6b7dac90302b719d"
+      "contentDigest": "sha256:fbfa0862dcc4f376219da4962b2490eaa15f260c67bc454da3440e6bd9d5ffff"
     },
     {
       "id": "documentation",
       "version": "1",
       "entrypoint": "specifications/documentation/workflow.md",
       "adoptionGuide": "specifications/documentation/adopting-the-workflow.md",
-      "contentDigest": "sha256:d940e41c289e8473bff134d9f984c56276d4336c7289ca1f9fe808019a8c9232"
+      "contentDigest": "sha256:769e35fb7343e200efd1f8e1c503645b855a7566b2708fb94eee31033fad0937"
     },
     {
       "id": "localization",
       "version": "1",
       "entrypoint": "specifications/localization/workflow.md",
       "adoptionGuide": "specifications/localization/adopting-the-workflow.md",
-      "contentDigest": "sha256:eb48575aab95e18cfd0b211cb614a1138c8356087703d9889cb421a25072613a"
+      "contentDigest": "sha256:8aaa73c94890e837de41fff71c72321c19e15afa494165c566e71542f4be83de"
     },
     {
       "id": "release",
       "version": "1",
       "entrypoint": "specifications/release/workflow.md",
       "adoptionGuide": "specifications/release/adopting-the-workflow.md",
-      "contentDigest": "sha256:d6a6b5200fedb965b37b5c4f5210c9b6a233b017e887c593472381f98546065a"
+      "contentDigest": "sha256:a90d70268c697fe7131d2463d5363bb20b16346519ab5f27f20aa581e3091716"
     }
   ]
 }

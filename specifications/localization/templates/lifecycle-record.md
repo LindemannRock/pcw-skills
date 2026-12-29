@@ -1,5 +1,10 @@
 # Localization Lifecycle Record
 
+## Applicable criteria
+
+| Surface and ID | Source, version and criterion | Required, proposed, excluded or unresolved and why | Expected behavior | Evidence and result | Recheck trigger |
+|---|---|---|---|---|---|
+
 ## Frozen run
 
 - Authority ID / issuer capacity / immutable checkpoint:

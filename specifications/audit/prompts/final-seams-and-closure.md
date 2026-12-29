@@ -6,7 +6,7 @@ Run the final read-only seams and closure pass for PACKAGE_HANDLE.
 Authority envelope: AUTHORITY_ENVELOPE
 Result recipient: COORDINATOR_RETURN
 
-Read AUDIT_WORKFLOW_ROOT/workflow.md, AUDIT_WORKFLOW_ROOT/standards/coordination-and-writable-ownership.md, AUDIT_WORKFLOW_ROOT/standards/release-blocker-classification.md, AUDIT_WORKFLOW_ROOT/standards/repository-and-commit-safety.md, AUDIT_RECORD_PATH, all valid area certificates and safety reports, source inventory, capability matrices, dependency/seam map, handoff results, and release context.
+Read AUDIT_WORKFLOW_ROOT/workflow.md, AUDIT_WORKFLOW_ROOT/standards/compatibility-invalidation-and-release-handoff.md, AUDIT_WORKFLOW_ROOT/standards/coordination-and-writable-ownership.md, AUDIT_WORKFLOW_ROOT/standards/release-blocker-classification.md, AUDIT_WORKFLOW_ROOT/standards/repository-and-commit-safety.md, AUDIT_RECORD_PATH, all valid area certificates and safety reports, source inventory, capability matrices, dependency/seam map, handoff results, and release context.
 
 Final expected source snapshot: FINAL_SHA
 Mode/request type: MODE / REQUEST_TYPE

@@ -9,6 +9,7 @@ The adoption also designates one stable coordinator surface. The owner should no
 | Placeholder | Team value | Notes |
 |---|---|---|
 | `WORKSPACE_ROOT` | | Top of the working workspace or monorepo |
+| `AUDIT_WORKFLOW_ROOT` | | Adopted audit workflow directory containing workflow.md, standards and templates |
 | `PACKAGE_ROOT` | | Root of the package being audited |
 | `PACKAGE_HANDLE` | | Stable package identifier |
 | `AUDIT_RECORD_PATH` | | Canonical pre- or post-release lifecycle record |

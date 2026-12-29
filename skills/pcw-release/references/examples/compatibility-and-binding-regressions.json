@@ -1,0 +1,70 @@
+{
+  "format": "proof-carrying-workflows.release-regressions",
+  "version": "1",
+  "scenarios": [
+    {
+      "id": "standard-runtime-release",
+      "changeClass": "runtime",
+      "requiredRuntimeRows": ["floor", "canonical", "higher-1", "higher-2"],
+      "canonicalQualityRequired": true,
+      "separateHostFloorRequired": true,
+      "meaningfulSmokeRequired": true,
+      "reuseAllowed": false
+    },
+    {
+      "id": "documentation-only-release",
+      "changeClass": "documentation-only",
+      "requiredRuntimeRows": [],
+      "canonicalQualityRequired": false,
+      "separateHostFloorRequired": false,
+      "meaningfulSmokeRequired": false,
+      "reuseAllowed": true,
+      "reuseProof": ["runtime-source", "dependency-requirements", "dependency-resolution", "runtime-and-host-platform-constraints", "required-extensions", "compatibility-tooling"]
+    },
+    {
+      "id": "compatibility-sensitive-change",
+      "changeClass": "runtime-version-sensitive-api",
+      "auditInvalidates": ["floor", "higher-2"],
+      "auditPreserves": ["canonical", "higher-1"],
+      "releaseExecutesFinalExactMatrix": true
+    },
+    {
+      "id": "stale-package-runner",
+      "canonicalDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "packageDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "differenceDetected": true,
+      "synchronizationRequiresWritableAuthority": true,
+      "packageSmokePreserved": true
+    },
+    {
+      "id": "package-specific-smoke",
+      "missingBlocksInstallMode": true,
+      "differingValidSmokeOverwritten": false
+    },
+    {
+      "id": "ignored-lifecycle-records",
+      "gitClean": true,
+      "releaseChecklistCurrent": false,
+      "releaseReady": false,
+      "reconcileBeforeCommit": true,
+      "automaticBindingAfterCommit": true
+    },
+    {
+      "id": "no-change-release",
+      "trackedCandidateChanged": false,
+      "bindCurrentHead": true,
+      "commitRequired": false,
+      "auditTriggered": false,
+      "documentationTriggered": false,
+      "localizationTriggered": false,
+      "matrixRerunRequired": false
+    },
+    {
+      "id": "provider-session-recovery",
+      "operationState": "RUNNING",
+      "durableNextAction": "receive-release-writer-handoff",
+      "duplicateDispatchAllowed": false,
+      "askOwnerForSession": false
+    }
+  ]
+}

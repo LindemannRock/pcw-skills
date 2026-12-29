@@ -4,6 +4,12 @@ This workflow creates and maintains evidence-backed documentation without allowi
 
 Tooling and adopter overlays may resolve the stable mode, operation, role, record-template, completion-axis, and status vocabulary from [contract.json](contract.json). The JSON record describes this workflow's topology; this document and the linked standards remain its normative behavioral authority.
 
+## Select applicable criteria
+
+Start with the project's adopted requirements and applicable platform obligations. For each surface, record the source, version and criterion ID where available, applicability and reason, expected behavior, evidence and recheck trigger. Distinguish required checks from proposed guidance. Report missing or conflicting requirements as unresolved and identify the decision needed. Explain exclusions. Never infer compliance from this workflow or a passing example.
+
+Use the audience and task approach of [ISO/IEC/IEEE 26514:2022](https://www.iso.org/standard/77451.html). Identify who performs which task on what supported version. Trace prerequisites, steps, expected output and recovery instructions to the shipped behavior. Verify examples in the stated environment or mark them untested. Check links and navigation in the delivered format. For web content, map applicable [WCAG 2.2](https://www.w3.org/TR/WCAG22/) criteria such as 1.1.1 for text alternatives and 2.4.4 for link purpose. Recheck affected pages when commands, defaults, interfaces or rendering change.
+
 ## 1. Invariants
 
 1. Every run has a frozen writer authority external to writer execution, an exact baseline snapshot, one mode, finite scope, explicit exclusions, and stop conditions. An owner/system or the main validator in a pre-write authority capacity may issue it before delegation.

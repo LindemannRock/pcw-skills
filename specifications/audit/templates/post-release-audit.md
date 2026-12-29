@@ -9,6 +9,21 @@
 - **Discovery budget:**
 - **Current source snapshot:** VERSION / BASELINE_SHA / worktree state
 
+## Applicable criteria
+
+| Surface and ID | Source, version and criterion | Required, proposed, excluded or unresolved and why | Expected behavior | Evidence and result | Recheck trigger |
+|---|---|---|---|---|---|
+
+### Area contracts
+
+| Stable area ID | Owner and contract | Exact claim | Covered inputs and dependencies | Required evidence | Reopen when | Accepted snapshot, predecessors, reason and replacement state |
+|---|---|---|---|---|---|---|
+
+| Producer | Consumer | Shared invariant | Check and evidence | Affected area IDs |
+|---|---|---|---|---|
+
+Preserve accepted IDs and history. Split or replacement areas require their own validation.
+
 ## Released baseline
 
 - **First public release date/version/tag/commit:**

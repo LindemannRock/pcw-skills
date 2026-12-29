@@ -1,0 +1,1 @@
+gate_id	gate_family	release_type	channel	required_state	plan_or_method_digest	candidate_or_artifact_binding	expected_result	actual_result	status	evidence_id	runner_status	capability_boundary	cleanup_status	blocking_policy	notes

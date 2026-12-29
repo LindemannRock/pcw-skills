@@ -9,6 +9,19 @@ Read [terminology.md](terminology.md) and the standards under [standards/](stand
 
 Tooling and adopter overlays may resolve the stable operation, mode, request-type, template, and disposition vocabulary from [contract.json](contract.json). The JSON record describes this workflow's topology; this document and the linked standards remain its normative behavioral authority.
 
+## Select applicable criteria
+
+Start with the project's adopted requirements and applicable platform obligations. For each surface, record the source, version and criterion ID where available, applicability and reason, expected behavior, evidence and recheck trigger. Distinguish required checks from proposed guidance. Report missing or conflicting requirements as unresolved and identify the decision needed. Explain exclusions. Never infer compliance from this workflow or a passing example.
+
+Build the inventory from supported entry points, consumers and data flows. Keep accepted area IDs. A1 through Ax are local labels with no standard meaning. Map requirements to areas many-to-many. Use [ISO/IEC 25010:2023](https://www.iso.org/standard/78176.html) as a product quality lens. Consider functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, flexibility and safety. Identify material risks and observable checks, including failure paths. A category alone cannot establish a finding.
+
+- For a host extension, trace installation, upgrades, hook contracts and supported host versions. Check the behavior through the host as well as in isolation.
+- For a web UI, check keyboard operation and focus against applicable [WCAG 2.2](https://www.w3.org/TR/WCAG22/) criteria. For web and API security requirements consult [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/).
+- For a native client, consider [OWASP MASVS](https://mas.owasp.org/MASVS/) for device storage and platform interactions. Assess its backend separately. Check offline and reconnect behavior where supported.
+- For a library or CLI, exercise a consuming application or script against the shipped interface and supported versions. Check incompatible inputs and documented failure behavior.
+
+Combine relevant surfaces. For example, changing a shared serializer reopens dependent export and import checks when their contracts use that representation. Record the producer, consumers and check even across repositories.
+
 ## 1. Invariants
 
 1. Every audit has a finite scope, mode, and time budget.
@@ -102,6 +115,20 @@ Standard lenses are:
 7. Public contracts and compatibility
 8. Maintainability only where drift causes a current product or release-safety failure
 9. Tests, verification, cleanup, packaging, and CI enforcement
+
+### Propose the first area map
+
+Start with the project's own method and any accepted map. For a new map without local rules, use the following defaults. These steps are for planning. Do not assign findings, close areas or issue certificates.
+
+1. Establish the candidate and repository roots. Enumerate the actual project files, including applicable untracked and ignored inputs. Separate installed tools, vendored and generated files, and record exclusions with reasons. Unknown inventory stays open.
+2. Start one area per independently invoked behavior family, such as a screen, host hook, public library interface, API operation, background consumer or scheduled job. Group variants that share a contract and acceptance test. Follow each entry point through private helpers and resources. Keep a helper with its only caller family, even if its output later crosses a boundary.
+3. Give each distinct contract used directly by multiple families its own area. Examples include a queue shared by a producer and worker, or a common renderer and its dynamic catalogs. Keep the shared implementation and dedicated resources together. Treat a dependency used through another area as a downstream impact, not a second owner.
+4. Group package metadata, documentation, tests and distribution controls in a verification area per package by default. Map each assertion to the behavior it actually checks. Note missing or partial checks. Split or merge areas only with a stated reason such as different ownership, failure isolation or independent validation. Avoid one area per file or a fixed quota.
+5. Assign provisional A1 through Ax in order of entry point families, shared contracts, then verification. Within a group sort by repository-relative anchor path in UTF-8 byte order, using the entry point or shared implementation as anchor. Break ties by capability name. A file serving multiple roles gets one primary owner and links to other users.
+6. Reconcile the inventory against the proposed map. Show the paths, total included, exclusions, unassigned and duplicate counts. For each interaction record producer, consumer, data or invariant, and the check that would detect a break. Trace persisted data, dynamic lookups, packaging and downstream callers beyond imports.
+7. For each area propose the exact claim, affected inputs, independent evidence needed and changes that would reopen it. Separate proved facts from planned checks. Confirm the baseline, unresolved scope, lifecycle, budget and authority before freezing the map.
+
+On resumption, load the accepted IDs first. For uncovered behavior use steps 1–4 and 6–7 above. Include a named verification area for supporting material unless an existing area covers it. Until the full ID history (including retired IDs) and allocation rule are confirmed, propose additions by name only. Never infer the next ID from the largest visible number. Then append new IDs without reordering old ones. Record replacements or splits with their predecessors, reasons and affected coverage. Never silently transfer acceptance. If no durable map exists, return a proposed map and identify where it could be saved with permission.
 
 ## 5. Read-only discovery
 

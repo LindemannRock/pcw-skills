@@ -2,6 +2,15 @@
 
 Choose a guide when it fits your project. Each guide can be read directly or adapted to your own policies. PCW runs independently of this repository. The entry points in `pcw-source.json` support the aliases shown below.
 
+## How checks are chosen
+
+These guides are project methods. Each links to external references and asks the reviewer to identify which requirements actually apply. A passing review covers only its recorded criteria and evidence.
+
+- [Audit](specifications/audit/workflow.md#select-applicable-criteria) uses product risks and platform-specific checks. Area numbers belong to the project.
+- [Documentation](specifications/documentation/workflow.md#select-applicable-criteria) checks user tasks against delivered behavior.
+- [Localization](specifications/localization/workflow.md#select-applicable-criteria) checks locale resolution, rendering and meaning.
+- [Release](specifications/release/workflow.md#select-applicable-criteria) checks the artifact and its distribution requirements.
+
 | Guide | What the project supplies | What the selected workflow establishes |
 | --- | --- | --- |
 | [Audit](specifications/audit/) | Scope, lifecycle stage, record location and quality checks | Which findings have evidence, which fixes were approved and which were independently rechecked |
@@ -13,7 +22,7 @@ Start with the project's existing records. If the stage or authority is unclear,
 
 ## Use the skills with an agent
 
-Choose [pcw-audit](skills/pcw-audit/SKILL.md), [pcw-documentation](skills/pcw-documentation/SKILL.md), [pcw-localization](skills/pcw-localization/SKILL.md) or [pcw-release](skills/pcw-release/SKILL.md). Each works without PCW. The skills guide the agent through your project's rules. Installing them leaves the full specifications here and does not install the PCW CLI.
+Choose [pcw-audit](skills/pcw-audit/SKILL.md), [pcw-documentation](skills/pcw-documentation/SKILL.md), [pcw-localization](skills/pcw-localization/SKILL.md) or [pcw-release](skills/pcw-release/SKILL.md). Each works without PCW. The skills guide the agent through your project's rules. Each skill includes its workflow, standards, prompts and templates under `references/`. The PCW CLI is a separate installation.
 
 To install just the audit skill for Codex and Claude Code, run this from your project directory.
 
@@ -33,6 +42,10 @@ For connected certificate checks, set up PCW separately. Its optional `proof-car
 npx skills add /path/to/proof-carrying-workflows --skill proof-carrying-workflows -a codex claude-code
 ```
 
+## Starting an audit
+
+Ask for a proposed area map before authorizing an audit. The agent traces entry points, shared contracts and downstream consumers, then reconciles the list of files against the proposed areas. Check the [area rules](specifications/audit/workflow.md#propose-the-first-area-map) and any disputed boundaries. Separate agents can propose different groupings. Save the agreed map in the project’s audit record so later sessions reuse the same IDs. An area ID alone provides no evidence of coverage.
+
 ## Workflow catalog
 
 [`specifications/catalog.json`](specifications/catalog.json) gives each generic workflow a stable ID, version, entrypoint, adoption guide, and content digest. It is an installation-independent discovery record: every path is relative to this repository root, so a checkout can move without changing catalog coordinates.
@@ -40,5 +53,7 @@ npx skills add /path/to/proof-carrying-workflows --skill proof-carrying-workflow
 `pcw-workflow-bundle-path-length-bytes-v1` computes SHA-256 over the domain prefix `proof-carrying-workflows.workflow-bundle\0v1\0` and the complete portable specification bundle rooted at the entrypoint directory. It includes every regular file recursively in UTF-8 path-byte order, including the README, entrypoint, adoption guide, terminology, standards, templates, prompts, and examples. The checkout check first removes regular `.DS_Store` files from the inventory and requires the remaining portable paths after exclusions to match the [bundle inventory](distribution-files.json). It does not skip arbitrary hidden files or symlinks. The bundle format excludes only package metadata at `package.json` and development tests under `test/**`; this is specification-currentness, not package-build identity. Each file contributes the decimal UTF-8 byte length and bytes of its repository-relative path, then the decimal raw-file byte length and bytes, with tokens NUL-delimited. Symbolic links, non-regular entries, and unsafe paths are rejected. The root catalog sits outside every workflow bundle, so digest updates have no self-reference, timestamp, or absolute-path dependency. Run `npm test` to validate the schema and reproduce every digest.
 
 ## Development
+
+Edit the canonical files in `specifications/`. Run `node scripts/sync-skill-references.mjs` after changes, remove any obsolete generated files reported by the inventory test and run `npm test`. Keep the generated copies in Git so the installer can fetch a complete skill directory without running build scripts.
 
 Extracted from PCW dca0b98. For the contract tests only, keep a matching proof-carrying-workflows checkout beside this repository with its workspace dependencies installed. Run `npm ci --ignore-scripts` here followed by `npm test`. A file change may require a new bundle digest. Review it before changing the catalog.

@@ -1,5 +1,10 @@
 # Release Lifecycle and Readiness Record
 
+## Applicable criteria
+
+| Surface and ID | Source, version and criterion | Required, proposed, excluded or unresolved and why | Expected behavior | Evidence and result | Recheck trigger |
+|---|---|---|---|---|---|
+
 ## Release coordination
 
 - Visible PCW coordinator:

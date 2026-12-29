@@ -8,7 +8,9 @@ Start a software audit for PACKAGE_HANDLE at PACKAGE_ROOT.
 Authority envelope: AUTHORITY_ENVELOPE
 Result recipient: COORDINATOR_RETURN
 
-Before acting, read AUDIT_WORKFLOW_ROOT/workflow.md, AUDIT_WORKFLOW_ROOT/terminology.md, AUDIT_WORKFLOW_ROOT/standards/coordination-and-writable-ownership.md, AUDIT_WORKFLOW_ROOT/standards/finding-admission.md, AUDIT_WORKFLOW_ROOT/standards/scope-and-time-control.md, AUDIT_WORKFLOW_ROOT/standards/test-data-safety.md, AUDIT_WORKFLOW_ROOT/standards/repository-and-commit-safety.md, and AUDIT_WORKFLOW_ROOT/standards/release-blocker-classification.md. Read repository/package instructions and existing lifecycle records completely.
+Before acting, read AUDIT_WORKFLOW_ROOT/workflow.md, AUDIT_WORKFLOW_ROOT/terminology.md, AUDIT_WORKFLOW_ROOT/standards/coordination-and-writable-ownership.md, AUDIT_WORKFLOW_ROOT/standards/finding-admission.md, AUDIT_WORKFLOW_ROOT/standards/scope-and-time-control.md, AUDIT_WORKFLOW_ROOT/standards/test-data-safety.md, AUDIT_WORKFLOW_ROOT/standards/repository-and-commit-safety.md, AUDIT_WORKFLOW_ROOT/standards/compatibility-invalidation-and-release-handoff.md, and AUDIT_WORKFLOW_ROOT/standards/release-blocker-classification.md. Read repository/package instructions and existing lifecycle records completely.
+
+Apply Select applicable criteria and preserve accepted IDs. If no map exists, follow Propose the first area map. Record area contracts and shared checks before assessing coverage.
 
 Mode: QUICK | STANDARD | FULL
 Request type: COMPLETE | TARGETED | CHANGE_TRIGGERED

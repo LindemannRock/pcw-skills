@@ -1,0 +1,163 @@
+{
+  "format": "proof-carrying-workflows.audit-contract",
+  "version": "1",
+  "requestTypes": ["complete", "targeted", "change-triggered"],
+  "modes": ["quick", "standard", "full"],
+  "executionModes": ["managed-workers", "manual-sessions", "hybrid"],
+  "operationStates": ["PLANNED", "DISPATCHED", "RUNNING", "RETURNED", "ACCEPTED", "REJECTED", "INTERRUPTED", "STALE"],
+  "roles": [
+    "owner",
+    "coordinator",
+    "main-audit",
+    "fix-implementer",
+    "documentation-localization-writer",
+    "independent-validator",
+    "commit-actor",
+    "closure-release-authority"
+  ],
+  "operations": [
+    {"id": "coordinate", "prompt": "prompts/coordinate-audit.md", "role": "coordinator"},
+    {"id": "start", "prompt": "prompts/start-audit.md", "role": "main-audit"},
+    {"id": "continue", "prompt": "prompts/continue-discovery.md", "role": "main-audit"},
+    {"id": "owner-review", "prompt": "prompts/owner-review.md", "role": "main-audit"},
+    {"id": "fix", "prompt": "prompts/run-approved-fix.md", "role": "fix-implementer"},
+    {"id": "revalidate", "prompt": "prompts/revalidate-fix.md", "role": "independent-validator"},
+    {"id": "commit-checkpoint", "prompt": "prompts/verify-owner-commit.md", "role": "main-audit"},
+    {"id": "close", "prompt": "prompts/final-seams-and-closure.md", "role": "main-audit"}
+  ],
+  "coordination": {
+    "recordLocation": "canonical-lifecycle-section",
+    "recordHeading": "Audit coordination",
+    "singleVisibleLead": true,
+    "exactlyOneNextAction": true,
+    "recoveryPhrase": "Continue PCW.",
+    "providerCapabilityFields": [
+      "managed-workers",
+      "persistent-assignment-identifiers",
+      "separate-execution-contexts",
+      "read-write-boundaries",
+      "cancellation-interruption-resumption",
+      "structured-handoff-delivery"
+    ],
+    "authorityEnvelopeFields": [
+      "workflow-run-identity",
+      "operation-identity",
+      "assigned-role",
+      "target-repository-worktree",
+      "baseline-snapshot",
+      "current-observed-snapshot",
+      "approved-finding-ids",
+      "approved-batch",
+      "read-only-or-writable-authority",
+      "allowed-paths-actions",
+      "denied-paths-actions",
+      "writable-lease-identity",
+      "required-evidence-gates",
+      "result-recipient",
+      "stop-condition",
+      "prohibited-lifecycle-transitions",
+      "provider-assignment-reference",
+      "staleness-recovery-conditions"
+    ],
+    "stateFields": [
+      "workflow-run-and-target",
+      "current-phase",
+      "provider-capabilities-and-execution-mode",
+      "active-operation-and-assignment",
+      "active-batch",
+      "writable-owner",
+      "baseline-and-current-snapshots",
+      "approved-scope",
+      "owned-paths",
+      "expected-unrelated-paths",
+      "required-handoffs",
+      "current-blocker",
+      "returned-handoffs",
+      "pending-candidates",
+      "known-gate-blockers",
+      "last-accepted-transition",
+      "exactly-one-next-action",
+      "recovery-instruction"
+    ],
+    "writableLease": {
+      "maximumUncommittedBatchesPerTargetWorktree": 1,
+      "requiresExactOwnerApproval": true,
+      "requiredForWritableOperation": true,
+      "backgroundExecutionImpliesWriteAuthority": false,
+      "sharedDirtyWorktreeConcurrencyAllowed": false,
+      "releaseBoundary": "authorized-commit-or-no-change-checkpoint-or-authorized-withdrawal-or-isolated-integration-transition"
+    },
+    "newCandidateRoutes": ["amend-active-batch-after-renewed-approval", "queue-until-checkpoint", "isolated-worktree-with-authorized-integration"],
+    "knownFailingGateRerunInvalidators": ["command-changed", "relevant-snapshot-changed", "blocker-changed", "required-environment-changed"]
+  },
+  "compatibilityOwnership": {
+    "auditOwns": [
+      "declared-constraint-and-public-claim-inspection",
+      "contradiction-detection-and-finding-admission",
+      "compatibility-sensitive-path-and-seam-identification",
+      "per-row-invalidation-decisions",
+      "evidence-reuse-decisions",
+      "exact-release-workflow-handoff"
+    ],
+    "releaseOwns": [
+      "final-exact-candidate-runtime-matrix",
+      "separate-supported-host-platform-floor",
+      "canonical-runner-currentness",
+      "meaningful-package-smoke",
+      "canonical-quality-gates",
+      "final-release-readiness"
+    ],
+    "rowInvalidators": [
+      "runtime-or-host-platform-constraints",
+      "dependency-requirements-or-resolution",
+      "runtime-syntax-or-version-sensitive-api",
+      "required-extensions",
+      "bootstrap-or-registration",
+      "serialization-reflection-or-process-behavior",
+      "filesystem-or-error-semantics",
+      "database-drivers",
+      "compatibility-runner-or-smoke",
+      "accepted-compatibility-assumption"
+    ],
+    "reuseRequiresUnchanged": [
+      "runtime-source",
+      "dependency-requirements-and-resolution",
+      "runtime-and-host-platform-constraints",
+      "required-extensions",
+      "compatibility-tooling"
+    ],
+    "preMergeAuditMayCloseWithReleaseMatrixHandoff": true,
+    "auditNormalizesReleaseRecord": false,
+    "requiresUnrestrictedPackageRescan": false,
+    "auditFinalSeparateFromReleaseReady": true
+  },
+  "records": [
+    {"lifecycle": "pre-release", "template": "templates/pre-release-audit.md", "requiredHeadings": ["Audit summary", "Audit coordination", "Scope and time contract", "Compatibility evidence and release handoff", "Tracker", "Finding details", "Area certificates and safety reports", "Final seams and closure"]},
+    {"lifecycle": "post-release", "template": "templates/post-release-audit.md", "requiredHeadings": ["Released baseline", "Current-cycle summary", "Audit coordination", "Current-cycle scope and time contract", "Compatibility evidence and release handoff", "Tracker", "Finding details", "Area certificates and safety reports", "Final seams and cycle closure"]}
+  ],
+  "findingAdmissionOutcomes": ["pass", "fail", "unresolved", "maintenance-observation"],
+  "admittedFindingDispositions": ["todo", "approved-for-fix", "fix-reported", "done", "deferred", "accepted"],
+  "kernelMapping": {
+    "transition": "owner-approved-bounded-fix-result",
+    "acceptMeans": "eligible-for-main-audit-revalidation",
+    "authorityBaselineMustMatch": true,
+    "establishesFindingDone": false,
+    "establishesAreaClosure": false,
+    "establishesAuditClosure": false,
+    "establishesReleaseApproval": false,
+    "authenticatesOwnerOrActor": false
+  },
+  "outerWorkflowSemantics": [
+    "request-type",
+    "quick-standard-full-mode",
+    "provider-capability-and-execution-mode",
+    "coordination-and-dispatch",
+    "writable-batch-lease",
+    "compatibility-invalidation-reuse-and-release-handoff",
+    "finding-admission",
+    "severity",
+    "owner-decision",
+    "independent-validation",
+    "area-and-seam-closure"
+  ]
+}

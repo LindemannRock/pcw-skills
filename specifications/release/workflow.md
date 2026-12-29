@@ -2,6 +2,12 @@
 
 This workflow governs release readiness without allowing a writer, build, scan, or passing check to certify its own output. Read [terminology.md](terminology.md) and every file under [standards/](standards/authority-and-scope.md), including [release-chain reconciliation](standards/release-chain-reconciliation.md), before starting.
 
+## Select applicable criteria
+
+Start with the project's adopted requirements and applicable platform obligations. For each surface, record the source, version and criterion ID where available, applicability and reason, expected behavior, evidence and recheck trigger. Distinguish required checks from proposed guidance. Report missing or conflicting requirements as unresolved and identify the decision needed. Explain exclusions. Never infer compliance from this workflow or a passing example.
+
+Use the supported distribution channel and its current rules. Compare the candidate, built artifact and installed result. Verify the lowest supported dependency resolution, upgrade path and recovery plan where applicable. Check artifact integrity and archival evidence against [NIST SSDF 1.1 PS.2 and PS.3](https://csrc.nist.gov/pubs/sp/800/218/final) where adopted. For a declared [SLSA 1.2 Build level](https://slsa.dev/spec/v1.2/build-requirements), verify its specific requirements including provenance for the exact artifact. A digest alone cannot establish a build level. Recheck on rebuild, dependency, channel or policy changes. Keep readiness, publication permission and observed distribution separate.
+
 ## 1. Invariants
 
 1. Every run has immutable pre-write authority, an exact baseline, one declared mode, finite release scope, typed selectors, explicit exclusions, evidence requirements, and stop conditions.

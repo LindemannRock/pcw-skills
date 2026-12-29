@@ -1,5 +1,10 @@
 # Documentation Lifecycle — SCOPE_ID
 
+## Applicable criteria
+
+| Surface and ID | Source, version and criterion | Required, proposed, excluded or unresolved and why | Expected behavior | Evidence and result | Recheck trigger |
+|---|---|---|---|---|---|
+
 ## Authority and baseline
 
 - **Authority ID:**
