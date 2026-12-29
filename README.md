@@ -42,10 +42,10 @@ Start a fresh session and ask “Audit this project. Don't change anything.” C
 
 For work that spans several workflows, check which skills the agent actually used. If your team requires a particular method, identify its entry point in the project instructions and specify when to load it. A certificate can establish that reviewed inputs still match. The project decides what else is required for completion.
 
-For connected certificate checks, set up PCW separately. Its optional `proof-carrying-workflows` skill lives in the PCW repository. From the same project, install it by name.
+For connected certificate checks, set up PCW separately. Its optional `pcw` skill lives in the PCW repository. From the same project, install it by name.
 
 ```sh
-npx skills add LindemannRock/pcw --skill proof-carrying-workflows -a codex claude-code
+npx skills add LindemannRock/pcw --skill pcw -a codex claude-code
 ```
 
 ## Starting an audit
