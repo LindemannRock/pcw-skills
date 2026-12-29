@@ -18,9 +18,9 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v6
         with:
-          repository: LindemannRock/proof-carrying-workflows
+          repository: LindemannRock/pcw
           ref: 51794c659404b10d3d1a17e362defeaf70f50c2a
-          path: proof-carrying-workflows
+          path: pcw
           sparse-checkout: packages/core/kernel
           persist-credentials: false
       - uses: actions/setup-node@v6

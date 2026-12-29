@@ -42,10 +42,10 @@ Start a fresh session and ask “Audit this project. Don't change anything.” C
 
 For work that spans several workflows, check which skills the agent actually used. If your team requires a particular method, identify its entry point in the project instructions and specify when to load it. A certificate can establish that reviewed inputs still match. The project decides what else is required for completion.
 
-For connected certificate checks, set up PCW separately. Its optional `proof-carrying-workflows` skill lives in the PCW repository. From the same project, replace the path below with your local PCW checkout and select the skill by name.
+For connected certificate checks, set up PCW separately. Its optional `proof-carrying-workflows` skill lives in the PCW repository. From the same project, install it by name.
 
 ```sh
-npx skills add /path/to/proof-carrying-workflows --skill proof-carrying-workflows -a codex claude-code
+npx skills add LindemannRock/pcw --skill proof-carrying-workflows -a codex claude-code
 ```
 
 ## Starting an audit
@@ -62,4 +62,4 @@ Ask for a proposed area map before authorizing an audit. The agent traces entry 
 
 Edit the canonical files in `specifications/`. Run `node scripts/sync-skill-references.mjs` after changes, remove any obsolete generated files reported by the inventory test and run `npm test`. Keep the generated copies in Git so the installer can fetch a complete skill directory without running build scripts.
 
-Extracted from PCW dca0b98. For the contract tests only, keep a matching proof-carrying-workflows checkout beside this repository with its workspace dependencies installed. Run `npm ci --ignore-scripts` here followed by `npm test`. A file change may require a new bundle digest. Review it before changing the catalog.
+Extracted from PCW dca0b98. For the contract tests only, keep a matching [`pcw`](https://github.com/LindemannRock/pcw) checkout beside this repository with its workspace dependencies installed. Run `npm ci --ignore-scripts` here followed by `npm test`. A file change may require a new bundle digest. Review it before changing the catalog.
