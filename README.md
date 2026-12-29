@@ -11,6 +11,28 @@ Choose a guide when it fits your project. Each guide can be read directly or ada
 
 Start with the project's existing records. If the stage or authority is unclear, ask before writing. A project can choose its own process. When claiming completion under a particular guide, meet its requirements and retain the evidence. A successful command alone cannot close an audit or authorize a release.
 
+## Use the skills with an agent
+
+Choose [pcw-audit](skills/pcw-audit/SKILL.md), [pcw-documentation](skills/pcw-documentation/SKILL.md), [pcw-localization](skills/pcw-localization/SKILL.md) or [pcw-release](skills/pcw-release/SKILL.md). Each works without PCW. The skills guide the agent through your project's rules. Installing them leaves the full specifications here and does not install the PCW CLI.
+
+From the project you want to work on, replace the example path with the location of this checkout. To install just the audit skill for Codex and Claude Code, run
+
+```sh
+npx skills add /path/to/pcw-workflows --skill pcw-audit -a codex claude-code
+```
+
+To install all four from a clean checkout, use `--skill '*'` instead. For a single agent, keep only that agent's name after `-a`. You can also copy the chosen skill folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+
+Start a fresh session and ask “Audit this project. Don't change anything.” Check that the agent selects the audit skill before inspecting source. If it misses the skill, name it explicitly. Installation does not change your agent instructions or grant approval.
+
+For work that spans several workflows, check which skills the agent actually used. If your team requires a particular method, identify its entry point in the project instructions and specify when to load it. A certificate can establish that reviewed inputs still match. The project decides what else is required for completion.
+
+For connected certificate checks, set up PCW separately. Its optional `proof-carrying-workflows` skill lives in the PCW repository. From the same project, select that skill by name to avoid importing unrelated local skills.
+
+```sh
+npx skills add /path/to/proof-carrying-workflows --skill proof-carrying-workflows -a codex claude-code
+```
+
 ## Workflow catalog
 
 [`specifications/catalog.json`](specifications/catalog.json) gives each generic workflow a stable ID, version, entrypoint, adoption guide, and content digest. It is an installation-independent discovery record: every path is relative to this repository root, so a checkout can move without changing catalog coordinates.
