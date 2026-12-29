@@ -1,10 +1,10 @@
-# Optional PCW workflows
+# PCW Skills
 
 Choose a guide when it fits your project. Each guide can be read directly or adapted to your own policies. PCW runs independently of this repository. The entry points in `pcw-source.json` support the aliases shown below.
 
 ## Releases
 
-The four skills are versioned together, independently of PCW core. Choose a [tagged release](https://github.com/LindemannRock/pcw-workflows/releases) to keep a stable copy. The main branch includes changes awaiting release. Each workflow also has its own content digest in the catalog.
+The four skills are versioned together, independently of PCW core. Choose a [tagged release](https://github.com/LindemannRock/pcw-skills/releases) to keep a stable copy. The main branch includes changes awaiting release. Each workflow also has its own content digest in the catalog.
 
 Release Please prepares a changelog and version update for review. Merging the release pull request creates the GitHub release and tag. No npm package is published.
 
@@ -33,10 +33,10 @@ Choose [pcw-audit](skills/pcw-audit/SKILL.md), [pcw-documentation](skills/pcw-do
 To install just the audit skill for Codex and Claude Code, run this from your project directory.
 
 ```sh
-npx skills add LindemannRock/pcw-workflows --skill pcw-audit -a codex claude-code
+npx skills add LindemannRock/pcw-skills --skill pcw-audit -a codex claude-code
 ```
 
-To install all four, use `--skill '*'` instead. For a local installation, replace `LindemannRock/pcw-workflows` with the path to your checkout. For a single agent, keep only that agent's name after `-a`. You can also copy the chosen skill folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+To install all four, use `--skill '*'` instead. For a local installation, replace `LindemannRock/pcw-skills` with the path to your checkout. For a single agent, keep only that agent's name after `-a`. You can also copy the chosen skill folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 Start a fresh session and ask “Audit this project. Don't change anything.” Check that the agent selects the audit skill before inspecting source. If it misses the skill, name it explicitly. Installation does not change your agent instructions or grant approval.
 

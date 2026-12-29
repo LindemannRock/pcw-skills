@@ -1,11 +1,11 @@
-name: Release Workflows
+name: Release PCW Skills
 on:
   push:
     branches: [main]
 permissions:
   contents: read
 concurrency:
-  group: release-workflows-main
+  group: release-skills-main
   cancel-in-progress: false
 jobs:
   release:

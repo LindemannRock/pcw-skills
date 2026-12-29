@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          path: pcw-workflows
+          path: pcw-skills
           persist-credentials: false
       - uses: actions/checkout@v6
         with:
@@ -28,7 +28,7 @@ jobs:
           node-version: '26'
           package-manager-cache: false
       - name: Test workflows, catalog and installed skills
-        working-directory: pcw-workflows
+        working-directory: pcw-skills
         run: |
           npm ci --ignore-scripts --no-audit
           npm test
