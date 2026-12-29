@@ -63,3 +63,7 @@ Ask for a proposed area map before authorizing an audit. The agent traces entry 
 Edit the canonical files in `specifications/`. Run `node scripts/sync-skill-references.mjs` after changes, remove any obsolete generated files reported by the inventory test and run `npm test`. Keep the generated copies in Git so the installer can fetch a complete skill directory without running build scripts.
 
 Extracted from PCW dca0b98. For the contract tests only, keep a matching [`pcw`](https://github.com/LindemannRock/pcw) checkout beside this repository with its workspace dependencies installed. Run `npm ci --ignore-scripts` here followed by `npm test`. A file change may require a new bundle digest. Review it before changing the catalog.
+
+## Support
+
+[Report a problem or request a skill improvement](https://github.com/LindemannRock/pcw-skills/issues/new/choose). Include the agent and skill version. See [Contributing](CONTRIBUTING.md) for setup and release checks. Send sensitive reports through [private reporting](SECURITY.md).

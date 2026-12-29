@@ -13,6 +13,8 @@
     "@lindemannrock/pcw-kernel": "file:../pcw/packages/core/kernel"
   },
   "scripts": {
+    "prepare": "node scripts/hooks/install-hooks.mjs",
+    "hooks:install": "node scripts/hooks/install-hooks.mjs",
     "test": "node --test tests/repository/*.test.mjs && npm run test --workspaces --if-present"
   }
 }

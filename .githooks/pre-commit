@@ -1,0 +1,4 @@
+#!/bin/sh
+# @copyright Copyright (c) 2026 LindemannRock
+git diff --cached --check || exit 1
+exec node scripts/hooks/check-staged.mjs
